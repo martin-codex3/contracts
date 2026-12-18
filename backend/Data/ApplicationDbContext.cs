@@ -8,6 +8,8 @@ using backend.Models.OrganisationMembers;
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<ApplicationUser>(options)
 {
     DbSet<ApplicationUser> ApplicationUsers => Set<ApplicationUser>();
+    DbSet<Organisation> Organisations => Set<Organisation>();
+    DbSet<OrganisationMember> OrganisationMembers => Set<OrganisationMember>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
