@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
@@ -5,5 +7,10 @@ var app = builder.Build();
 var connectionString = builder.Configuration.GetConnectionString("ContractConnection")
  ?? throw new InvalidOperationException("Connection string not found or there is a problem");
 
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+{
+    options.UseNpgsql(connectionString: connectionString);
+});
 
 app.Run();
