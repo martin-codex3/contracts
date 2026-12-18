@@ -1,3 +1,5 @@
+using backend.Models.OrganisationMembers;
+
 namespace backend.Models.Organisations;
 
 public class Organisation
@@ -17,4 +19,7 @@ public class Organisation
     public bool IsDeleted { get; set; }
     public DateTime CreatedDate { get; set; }
     public DateTime UpdateDate { get; set; }
+    public ICollection<ApplicationUser>? ApplicationUsers { get; set; }
+    public ICollection<OrganisationMember>? OrganisationMembers { get; set; } = [];
+
 }
