@@ -1,8 +1,10 @@
-using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Text;
 using backend.Models;
 using backend.Models.Organisations;
 using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.JsonWebTokens;
+using Microsoft.IdentityModel.Tokens;
 
 namespace backend.Services;
 
@@ -36,5 +38,21 @@ public class TokenService(IOptions<JwtSettings> jwtSettings)
         claims.AddRange(roles.Select(role => new Claim("role", role)));
 
         // we will generate the actual token
+        SymmetricSecurityKey signingKey = new(Encoding.UTF8.GetBytes(_settings.Key!));
+        SigningCredentials credentials = new(signingKey, SecurityAlgorithms.HmacSha256);
+
+        var descriptor = new SecurityTokenDescriptor
+        {
+            Subject = new ClaimsIdentity(claims),
+            Expires = expiresAt,
+            Audience = _settings.Audience,
+            Issuer = _settings.Issuer,
+            SigningCredentials = credentials,
+        };
+
+        var handler = new JsonWebTokenHandler();
+        var token = handler.CreateToken(descriptor);
+
+        return (token, expiresAt);
     }
 }
