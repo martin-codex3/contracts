@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "zCIfwqA1R24=",
+  "dgSpecHash": "4zV/c+ICNQA=",
   "success": true,
   "projectFilePath": "/home/martin/projects/contracts/backend/backend.csproj",
   "expectedPackageFiles": [
     "/home/martin/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/home/martin/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/10.0.16/microsoft.aspnetcore.authentication.jwtbearer.10.0.16.nupkg.sha512",
-    "/home/martin/.nuget/packages/microsoft.bcl.cryptography/10.0.2/microsoft.bcl.cryptography.10.0.2.nupkg.sha512",
+    "/home/martin/.nuget/packages/microsoft.bcl.cryptography/11.0.0-rc.3.26522.148/microsoft.bcl.cryptography.11.0.0-rc.3.26522.148.nupkg.sha512",
     "/home/martin/.nuget/packages/microsoft.build.framework/18.0.2/microsoft.build.framework.18.0.2.nupkg.sha512",
     "/home/martin/.nuget/packages/microsoft.codeanalysis.analyzers/3.11.0/microsoft.codeanalysis.analyzers.3.11.0.nupkg.sha512",
     "/home/martin/.nuget/packages/microsoft.codeanalysis.common/5.0.0/microsoft.codeanalysis.common.5.0.0.nupkg.sha512",
@@ -41,18 +41,5 @@
     "/home/martin/.nuget/packages/system.composition.typedparts/9.0.0/system.composition.typedparts.9.0.0.nupkg.sha512",
     "/home/martin/.nuget/packages/system.identitymodel.tokens.jwt/8.19.2/system.identitymodel.tokens.jwt.8.19.2.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1903",
-      "level": "Warning",
-      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
-      "projectPath": "/home/martin/projects/contracts/backend/backend.csproj",
-      "warningLevel": 1,
-      "filePath": "/home/martin/projects/contracts/backend/backend.csproj",
-      "libraryId": "Microsoft.Bcl.Cryptography",
-      "targetGraphs": [
-        "net10.0"
-      ]
-    }
-  ]
+  "logs": []
 }

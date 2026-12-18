@@ -1,6 +1,9 @@
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-app.MapGet("/", () => "Hello World! This is the start for the contracts");
+// getting the connection string here
+var connectionString = builder.Configuration.GetConnectionString("ContractConnection")
+ ?? throw new InvalidOperationException("Connection string not found or there is a problem");
+
 
 app.Run();
