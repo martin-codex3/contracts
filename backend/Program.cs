@@ -1,8 +1,17 @@
+using System.IdentityModel.Tokens.Jwt;
+using System.Text;
+using backend.Models;
+using backend.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder
+    .Services.AddIdentityApiEndpoints<ApplicationUser>()
+    .AddEntityFrameworkStores<ApplicationDbContext>();
+
 builder.Services.AddAuthentication();
 builder.Services.AddAuthorization();
 
@@ -13,6 +22,10 @@ var connectionString = builder.Configuration.GetConnectionString("ContractConnec
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(connectionString: connectionString)
 );
+
+// we will register the jwtsettings
+var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>()
+    ?? throw new InvalidOperationException("Failed to read the jwtsettings");
 
 // configuring jwt authentication
 builder
@@ -29,6 +42,12 @@ builder
             ValidateAudience = true,
             ValidateIssuer = true,
             ValidateLifetime = true,
+            ValidIssuer = jwtSettings.Issuer,
+            ValidAudience = jwtSettings.Audience,
+            ClockSkew = TimeSpan.Zero,
+            NameClaimType = JwtRegisteredClaimNames.Name,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Key!)),
+            RoleClaimType = "role",
         };
     });
 
