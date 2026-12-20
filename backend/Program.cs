@@ -1,5 +1,6 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
+using backend.Controllers.ApplicationUserControllers;
 using backend.Models;
 using backend.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -61,13 +62,13 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.UseSwaggerUI(options =>
     {
-        options.SwaggerEndpoint("openapi/v1.json", "Contract Management");
+        options.SwaggerEndpoint("/openapi/v1.json", "Contract Management");
     });
 }
 
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGet("/", () => "Hello world here");
+ApplicationUserControllers.Map(app);
 
 app.Run();
