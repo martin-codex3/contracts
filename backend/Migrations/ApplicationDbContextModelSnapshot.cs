@@ -308,11 +308,11 @@ namespace backend.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("OrganisationType")
+                    b.Property<string>("OrganisationPhoneNumber")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("PhoneNumber")
+                    b.Property<string>("OrganisationType")
                         .IsRequired()
                         .HasColumnType("text");
 

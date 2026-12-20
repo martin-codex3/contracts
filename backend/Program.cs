@@ -15,6 +15,7 @@ builder
 
 builder.Services.AddAuthentication();
 builder.Services.AddAuthorization();
+builder.Services.AddProblemDetails();
 
 // for the open documentantions
 builder.Services.AddOpenApi();

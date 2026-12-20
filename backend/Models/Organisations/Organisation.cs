@@ -9,7 +9,7 @@ public class Organisation
     public required string OrganisationType { get; set; }
     public required string Industry { get; set; }
     public required string EmailAddress { get; set; }
-    public required string PhoneNumber { get; set; }
+    public required string OrganisationPhoneNumber { get; set; }
     public string? Website { get; set; }
     public string? Country { get; set; }
     public required string Address { get; set; }
@@ -21,5 +21,4 @@ public class Organisation
     public DateTime UpdateDate { get; set; }
     public ICollection<ApplicationUser>? ApplicationUsers { get; set; }
     public ICollection<OrganisationMember>? OrganisationMembers { get; set; } = [];
-
 }
