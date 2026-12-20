@@ -15,6 +15,9 @@ builder
 builder.Services.AddAuthentication();
 builder.Services.AddAuthorization();
 
+// for the open documentantions
+builder.Services.AddOpenApi();
+
 // getting the connection string here
 var connectionString = builder.Configuration.GetConnectionString("ContractConnection")
     ?? throw new InvalidOperationException("Connection string not found or there is a problem");
@@ -52,5 +55,19 @@ builder
     });
 
 var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("openapi/v1.json", "Contract Management");
+    });
+}
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapGet("/", () => "Hello world here");
 
 app.Run();

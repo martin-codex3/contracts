@@ -129,3 +129,7 @@
 /home/martin/projects/contracts/backend/obj/Debug/net10.0/backend.csproj.Up2Date
 /home/martin/projects/contracts/backend/bin/Debug/net10.0/Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 /home/martin/projects/contracts/backend/bin/Debug/net10.0/dotnet-tools.json
+/home/martin/projects/contracts/backend/bin/Debug/net10.0/Microsoft.AspNetCore.OpenApi.dll
+/home/martin/projects/contracts/backend/bin/Debug/net10.0/Microsoft.OpenApi.dll
+/home/martin/projects/contracts/backend/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/home/martin/projects/contracts/backend/obj/Debug/net10.0/backend.MvcApplicationPartsAssemblyInfo.cs
