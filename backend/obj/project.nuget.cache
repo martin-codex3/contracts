@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "qlIWegH0j2w=",
+  "dgSpecHash": "W5rGGCAlR+A=",
   "success": true,
   "projectFilePath": "/home/martin/projects/contracts/backend/backend.csproj",
   "expectedPackageFiles": [
     "/home/martin/.nuget/packages/fluentvalidation/12.2.0/fluentvalidation.12.2.0.nupkg.sha512",
+    "/home/martin/.nuget/packages/fluentvalidation.dependencyinjectionextensions/12.2.0/fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512",
     "/home/martin/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/home/martin/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/10.0.16/microsoft.aspnetcore.authentication.jwtbearer.10.0.16.nupkg.sha512",
     "/home/martin/.nuget/packages/microsoft.aspnetcore.identity.entityframeworkcore/10.0.16/microsoft.aspnetcore.identity.entityframeworkcore.10.0.16.nupkg.sha512",
