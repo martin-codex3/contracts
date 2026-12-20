@@ -22,21 +22,26 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .UseSeeding(
                 (context, _) =>
                 {
-                    List<ApplicationRole> applicationRoles =
-                    [
-                        new ApplicationRole
-                        {
-                            Name = "Platform Administrator",
-                            Description =
-                                "Manages the entire contract management platform, including organisations, platform users, system configurations and platform-wide operations.",
-                            Code = "PLATFORM_ADMIN",
-                            IsSystemRole = true,
-                            RoleScope = RoleScope.Platform,
-                        },
-                    ];
+                    bool roleExists = context.Set<ApplicationRole>().Any();
 
-                    context.AddRange(applicationRoles);
-                    context.SaveChanges();
+                    if (!roleExists)
+                    {
+                        List<ApplicationRole> applicationRoles =
+                        [
+                            new ApplicationRole
+                            {
+                                Name = "Platform Administrator",
+                                Description =
+                                    "Manages the entire contract management platform, including organisations, platform users, system configurations and platform-wide operations.",
+                                Code = "PLATFORM_ADMIN",
+                                IsSystemRole = true,
+                                RoleScope = RoleScope.Platform,
+                            },
+                        ];
+
+                        context.AddRange(applicationRoles);
+                        context.SaveChanges();
+                    }
                 }
             )
             .UseAsyncSeeding(

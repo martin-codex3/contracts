@@ -9,6 +9,6 @@ public class ApplicationRole : IdentityRole
     public RoleScope RoleScope { get; set; }
     public string? Description { get; set; }
     public bool IsSystemRole { get; set; }
-    public DateTime CreatedDate { get; set; }
+    public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
     public DateTime UpdatedDate { get; set; }
 }
