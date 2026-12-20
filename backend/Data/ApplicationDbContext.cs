@@ -2,6 +2,7 @@ using backend.Models;
 using backend.Models.ApplicationRoles;
 using backend.Models.OrganisationMembers;
 using backend.Models.Organisations;
+using backend.Models.RoleScopes;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -18,8 +19,46 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     {
         base.OnConfiguring(optionsBuilder);
         optionsBuilder
-            .UseSeeding((context, _) => { })
-            .UseAsyncSeeding(async (context, _, cancellationToken) => { });
+            .UseSeeding(
+                (context, _) =>
+                {
+                    List<ApplicationRole> applicationRoles =
+                    [
+                        new ApplicationRole
+                        {
+                            Name = "Platform Administrator",
+                            Description =
+                                "Manages the entire contract management platform, including organisations, platform users, system configurations and platform-wide operations.",
+                            Code = "PLATFORM_ADMIN",
+                            IsSystemRole = true,
+                            RoleScope = RoleScope.Platform,
+                        },
+                    ];
+
+                    context.AddRange(applicationRoles);
+                    context.SaveChanges();
+                }
+            )
+            .UseAsyncSeeding(
+                async (context, _, cancellationToken) =>
+                {
+                    List<ApplicationRole> applicationRoles =
+                    [
+                        new ApplicationRole
+                        {
+                            Name = "Platform Administrator",
+                            Description =
+                                "Manages the entire contract management platform, including organisations, platform users, system configurations and platform-wide operations.",
+                            Code = "PLATFORM_ADMIN",
+                            IsSystemRole = true,
+                            RoleScope = RoleScope.Platform,
+                        },
+                    ];
+
+                    await context.AddRangeAsync(applicationRoles, cancellationToken);
+                    await context.SaveChangesAsync(cancellationToken);
+                }
+            );
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
