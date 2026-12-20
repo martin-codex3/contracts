@@ -125,31 +125,56 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         base.OnConfiguring(optionsBuilder);
-        optionsBuilder.UseSeeding(
-            (context, _) =>
-            {
-                // we will first check if the role exists based on the role code
-                var roleExists = context
-                    .Set<ApplicationRole>()
-                    .AsNoTracking()
-                    .Select(role => role.Code)
-                    .ToList()
-                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-                var rolesToSeed = GetApplicationRoles()
-                    .Where(role => !roleExists.Contains(role.Code))
-                    .ToList();
-
-                if (rolesToSeed.Count == 0)
+        optionsBuilder
+            .UseSeeding(
+                (context, _) =>
                 {
-                    Console.WriteLine("Application roles already exists");
-                    return;
-                }
+                    // we will first check if the role exists based on the role code
+                    var roleExists = context
+                        .Set<ApplicationRole>()
+                        .AsNoTracking()
+                        .Select(role => role.Code)
+                        .ToList()
+                        .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-                context.AddRange(rolesToSeed);
-                context.SaveChanges();
-            }
-        );
+                    var rolesToSeed = GetApplicationRoles()
+                        .Where(role => !roleExists.Contains(role.Code))
+                        .ToList();
+
+                    if (rolesToSeed.Count == 0)
+                    {
+                        Console.WriteLine("Application roles already exists");
+                        return;
+                    }
+
+                    context.AddRange(rolesToSeed);
+                    context.SaveChanges();
+                }
+            )
+            .UseAsyncSeeding(
+                async (context, _, cancellationToken) =>
+                {
+                    var rolesExists = context
+                        .Set<ApplicationRole>()
+                        .AsNoTracking()
+                        .Select(role => role.Code)
+                        .ToList()
+                        .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+                    var rolesToAdd = GetApplicationRoles()
+                        .Where(role => !rolesExists.Contains(role.Code))
+                        .ToList();
+
+                    if (rolesToAdd.Count == 0)
+                    {
+                        Console.WriteLine("Roles already exists");
+                        return;
+                    }
+
+                    await context.AddRangeAsync(rolesToAdd, cancellationToken);
+                    await context.SaveChangesAsync(cancellationToken);
+                }
+            );
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

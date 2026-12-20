@@ -8,6 +8,8 @@ public static class ApplicationUserEndPoints
 
         group.MapGet("/", () => "Hello world here");
 
+        group.MapPost("/", async () => { });
+
         return group;
     }
 }
