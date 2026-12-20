@@ -1,6 +1,6 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
-using backend.Controllers.ApplicationUserControllers;
+using backend.EndPoints.ApplicationsUsers;
 using backend.Models;
 using backend.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -69,6 +69,6 @@ if (app.Environment.IsDevelopment())
 app.UseAuthentication();
 app.UseAuthorization();
 
-ApplicationUserControllers.Map(app);
+ApplicationUserEndPoints.ApplicationUserRoutes(app);
 
 app.Run();

@@ -1,3 +1,4 @@
+using backend.Models.ApplicationRoles;
 using backend.Models.Organisations;
 
 namespace backend.Models.OrganisationMembers;
@@ -10,7 +11,7 @@ public class OrganisationMember
     public Organisation? Organisation { get; set; }
     public ApplicationUser? ApplicationUser { get; set; }
 
-    // additional fields 
+    // additional fields
     public DateTime CreatedDate { get; set; }
     public DateTime UpdatedDate { get; set; }
 }
