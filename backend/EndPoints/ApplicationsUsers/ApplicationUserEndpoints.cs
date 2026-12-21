@@ -1,6 +1,7 @@
 using backend.Dtos.Accounts;
 using backend.Handlers.ApplicationUsers;
 using backend.Models;
+using backend.Models.ApplicationRoles;
 using backend.Validations.Accounts;
 using FluentValidation;
 using FluentValidation.Results;
@@ -27,7 +28,8 @@ public static class ApplicationUserEndPoints
                 IValidator<CreateaccountDto> validator,
                 ApplicationDbContext _dbContext,
                 CreateaccountDto createaccount,
-                UserManager<ApplicationUser> userManager
+                UserManager<ApplicationUser> userManager,
+                RoleManager<ApplicationRole> roleManager
             ) =>
             {
                 ValidationResult validationResult = await validator.ValidateAsync(createaccount);
@@ -58,6 +60,17 @@ public static class ApplicationUserEndPoints
                 {
                     return Results.Problem("Organisation email already exists");
                 }
+
+                // we will check if the role exists
+                bool roleExists = await userHandler.CheckIfRoleExistsAsync(
+                    roleManager: roleManager,
+                    "Platform Administrator"
+                );
+
+                if (!roleExists)
+                {
+                    return Results.Problem(detail: "Role with that does not exists")
+                };
             }
         );
 

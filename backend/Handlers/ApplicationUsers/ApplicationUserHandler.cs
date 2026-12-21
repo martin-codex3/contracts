@@ -54,17 +54,34 @@ public class ApplicationUserHandler
 
         if (role is null)
         {
-            return true;
+            return false;
         }
 
-        return false;
+        return true;
+    }
+
+    // this will get a role by name
+    public async Task<ApplicationRole> GetRoleByCodeAsync(
+        ApplicationDbContext _dbContext,
+        string roleCode
+    )
+    {
+        ApplicationRole? role = await _dbContext.ApplicationRoles.FirstOrDefaultAsync(role =>
+            role.Code == roleCode
+        );
+
+        if (role == null)
+        {
+            return null!;
+        }
+
+        return role;
     }
 
     // This will create the user account
     public async Task<IResult> CreateApplicationUserAsync(
         ApplicationDbContext _dbContext,
         UserManager<ApplicationUser> userManager,
-        string roleName,
         CreateaccountDto createaccount
     )
     {
@@ -92,8 +109,14 @@ public class ApplicationUserHandler
             return Results.BadRequest(result.Errors.Select(x => x.Description));
         }
 
+        // we will get the role here
+        ApplicationRole applicationRole = await GetRoleByCodeAsync(
+            _dbContext: _dbContext,
+            roleCode: "PLATFORM_ADMIN"
+        );
+
         // we will check if the roles exists here
-        await userManager.AddToRoleAsync(applicationUser, "Platform Administrator");
+        await userManager.AddToRoleAsync(applicationUser, applicationRole.Name!.ToString());
 
         // we will create the organisation here
         Organisation organisation = new()
