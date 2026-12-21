@@ -1,6 +1,6 @@
 namespace backend.Handlers.ApplicationUsers;
 
-public class ApplicationUserHandler(ApplicationDbContext _dbContext)
+public class ApplicationUserHandler
 {
     public string HelloWorld()
     {

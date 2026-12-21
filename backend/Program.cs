@@ -5,6 +5,7 @@ using backend.Models;
 using backend.Services;
 using backend.Validations.Accounts;
 using FluentValidation;
+using FluentValidation.DefaultValidatorExtensions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;

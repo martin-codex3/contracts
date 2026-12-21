@@ -20,12 +20,8 @@ public static class ApplicationUserEndPoints
 
         group.MapPost(
             "/",
-            async (IValidator<CreateaccountDto> validator, ApplicationDbContext _dbContext) =>
-            {
+            async (IValidator<CreateaccountDto> validator, ApplicationDbContext _dbContext) => {
                 // we will get the controller here
-                var handler = new ApplicationUserHandler(_dbContext: _dbContext);
-
-                handler.HelloWorld();
             }
         );
 
