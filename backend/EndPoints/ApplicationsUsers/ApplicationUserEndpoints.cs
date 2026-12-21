@@ -1,4 +1,5 @@
 using backend.Dtos.Accounts;
+using backend.Dtos.Auth;
 using backend.Handlers.ApplicationUsers;
 using backend.Models;
 using backend.Models.ApplicationRoles;
@@ -80,6 +81,25 @@ public static class ApplicationUserEndPoints
                 );
 
                 return Results.Ok(newAccount);
+            }
+        );
+
+        group.MapPost(
+            "/login",
+            async (
+                UserManager<ApplicationUser> userManager,
+                LoginDto login,
+                ApplicationDbContext _dbContext
+            ) =>
+            {
+                var results = await userHandler.LoginUserAsync(userManager, login, _dbContext);
+
+                if (results is null)
+                {
+                    return Results.Problem(detail: "The provided credentials are invalid");
+                }
+
+                return Results.Ok(results.Organisation);
             }
         );
 

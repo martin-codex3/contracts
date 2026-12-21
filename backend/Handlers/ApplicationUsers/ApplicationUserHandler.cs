@@ -1,4 +1,5 @@
 using backend.Dtos.Accounts;
+using backend.Dtos.Auth;
 using backend.Models;
 using backend.Models.ApplicationRoles;
 using backend.Models.OrganisationMembers;
@@ -149,31 +150,30 @@ public class ApplicationUserHandler
     }
 
     // this will login the user
-    public async Task<IResult> LoginUserAsync(
+    public async Task<OrganisationMember> LoginUserAsync(
         UserManager<ApplicationUser> userManager,
-        CreateaccountDto createaccount,
-        TokenService tokenService,
+        LoginDto login,
         ApplicationDbContext _dbContext
     )
     {
         // we will first get the user based on the passed email
-        var user = await userManager.FindByEmailAsync(createaccount.Email);
+        var user = await userManager.FindByEmailAsync(login.Email);
 
-        if (user == null || !await userManager.CheckPasswordAsync(user, createaccount.Password))
+        if (user == null || !await userManager.CheckPasswordAsync(user, login.Password))
         {
-            return Results.Unauthorized();
+            return null!;
         }
 
         // we will get the role here
         IList<string> role = await userManager.GetRolesAsync(user);
 
         // we will attempt to getc the organisation here
-        var organisation = _dbContext.OrganisationMembers.Select(x =>
+        var organisation = await _dbContext.OrganisationMembers.SingleAsync(x =>
             x.ApplicationUserId == user.Id
         );
 
-        Console.WriteLine(organisation);
+        Console.WriteLine(organisation.OrganisationId);
 
-        return Results.Ok();
+        return organisation;
     }
 }
