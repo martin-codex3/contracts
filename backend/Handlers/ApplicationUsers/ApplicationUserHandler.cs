@@ -150,10 +150,11 @@ public class ApplicationUserHandler
     }
 
     // this will login the user
-    public async Task<OrganisationMember> LoginUserAsync(
+    public async Task<IResult> LoginUserAsync(
         UserManager<ApplicationUser> userManager,
         LoginDto login,
-        ApplicationDbContext _dbContext
+        ApplicationDbContext _dbContext,
+        TokenService tokenService
     )
     {
         // we will first get the user based on the passed email
@@ -172,8 +173,12 @@ public class ApplicationUserHandler
             x.ApplicationUserId == user.Id
         );
 
-        Console.WriteLine(organisation.OrganisationId);
+        (string token, DateTime expiresAt) = tokenService.CreateToken(
+            applicationUser: user,
+            organisation.Organisation!,
+            roles: role
+        );
 
-        return organisation;
+        return Results.Ok(new { token, expiresAt });
     }
 }

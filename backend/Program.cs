@@ -35,6 +35,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(connectionString: connectionString)
 );
 
+// the token service here
+builder.Services.AddScoped<TokenService>();
+
 // we will register the jwtsettings
 var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>()
     ?? throw new InvalidOperationException("Failed to read the jwtsettings");

@@ -3,6 +3,7 @@ using backend.Dtos.Auth;
 using backend.Handlers.ApplicationUsers;
 using backend.Models;
 using backend.Models.ApplicationRoles;
+using backend.Services;
 using backend.Validations.Accounts;
 using FluentValidation;
 using FluentValidation.Results;
@@ -89,17 +90,23 @@ public static class ApplicationUserEndPoints
             async (
                 UserManager<ApplicationUser> userManager,
                 LoginDto login,
-                ApplicationDbContext _dbContext
+                ApplicationDbContext _dbContext,
+                [FromServices] TokenService tokenService
             ) =>
             {
-                var results = await userHandler.LoginUserAsync(userManager, login, _dbContext);
+                var results = await userHandler.LoginUserAsync(
+                    userManager,
+                    login,
+                    _dbContext,
+                    tokenService: tokenService
+                );
 
                 if (results is null)
                 {
                     return Results.Problem(detail: "The provided credentials are invalid");
                 }
 
-                return Results.Ok(results.Organisation);
+                return Results.Ok(results);
             }
         );
 
