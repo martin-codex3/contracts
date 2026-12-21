@@ -5,7 +5,6 @@ using backend.Models;
 using backend.Services;
 using backend.Validations.Accounts;
 using FluentValidation;
-using FluentValidation.DefaultValidatorExtensions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -24,6 +23,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 
 // we will register all the fluent validations here
+builder.Services.AddValidatorsFromAssemblyContaining<CreateAccountValidator>();
 
 // getting the connection string here
 var connectionString = builder.Configuration.GetConnectionString("ContractConnection")
@@ -74,8 +74,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseAuthentication();
 app.UseAuthorization();
-
-builder.Services.AddValidatorsFromAssemblyContaining<CreateAccountValidator>();
 
 ApplicationUserEndPoints.ApplicationUserRoutes(app);
 

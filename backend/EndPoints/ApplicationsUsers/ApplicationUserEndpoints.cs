@@ -18,10 +18,24 @@ public static class ApplicationUserEndPoints
 
         group.MapGet("/", (ApplicationDbContext context) => "Hello world here");
 
+        // the handler
+        ApplicationUserHandler appHandler = new();
+
         group.MapPost(
             "/",
-            async (IValidator<CreateaccountDto> validator, ApplicationDbContext _dbContext) => {
-                // we will get the controller here
+            async (
+                IValidator<CreateaccountDto> validator,
+                ApplicationDbContext _dbContext,
+                CreateaccountDto createaccount,
+                UserManager<ApplicationUser> userManager
+            ) =>
+            {
+                ValidationResult validationResult = await validator.ValidateAsync(createaccount);
+
+                if (!validationResult.IsValid)
+                {
+                    return Results.ValidationProblem(validationResult.ToDictionary());
+                }
             }
         );
 
