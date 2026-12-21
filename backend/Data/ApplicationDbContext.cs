@@ -10,10 +10,10 @@ using Microsoft.EntityFrameworkCore;
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
     : IdentityDbContext<ApplicationUser>(options)
 {
-    DbSet<ApplicationUser> ApplicationUsers => Set<ApplicationUser>();
-    DbSet<ApplicationRole> ApplicationRoles => Set<ApplicationRole>();
-    DbSet<Organisation> Organisations => Set<Organisation>();
-    DbSet<OrganisationMember> OrganisationMembers => Set<OrganisationMember>();
+    public DbSet<ApplicationUser> ApplicationUsers => Set<ApplicationUser>();
+    public DbSet<ApplicationRole> ApplicationRoles => Set<ApplicationRole>();
+    public DbSet<Organisation> Organisations => Set<Organisation>();
+    public DbSet<OrganisationMember> OrganisationMembers => Set<OrganisationMember>();
 
     private static List<ApplicationRole> GetApplicationRoles()
     {
