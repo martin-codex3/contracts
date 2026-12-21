@@ -45,12 +45,11 @@ public class ApplicationUserHandler
     }
 
     // This will check if the a role exists
-    public async Task<bool> CheckIfRoleExistsAsync(
-        RoleManager<ApplicationRole> roleManager,
-        string roleCode
-    )
+    public async Task<bool> CheckIfRoleExistsAsync(ApplicationDbContext _dbContext, string roleCode)
     {
-        var role = await roleManager.FindByNameAsync(roleCode);
+        var role = await _dbContext.ApplicationRoles.FirstOrDefaultAsync(role =>
+            role.Code == roleCode
+        );
 
         if (role is null)
         {

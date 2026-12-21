@@ -15,15 +15,15 @@ public static class ApplicationUserEndPoints
 {
     public static RouteGroupBuilder ApplicationUserRoutes(this WebApplication app)
     {
-        RouteGroupBuilder group = app.MapGroup("/").WithTags("Application User");
+        RouteGroupBuilder group = app.MapGroup("/api/accounts").WithTags("Application User");
 
-        group.MapGet("/", (ApplicationDbContext context) => "Hello world here");
+        group.MapGet("", (ApplicationDbContext context) => "Hello world here");
 
         // the handler
         ApplicationUserHandler userHandler = new();
 
         group.MapPost(
-            "/",
+            "/create-account",
             async (
                 IValidator<CreateaccountDto> validator,
                 ApplicationDbContext _dbContext,
@@ -63,7 +63,7 @@ public static class ApplicationUserEndPoints
 
                 // we will check if the role exists
                 bool roleExists = await userHandler.CheckIfRoleExistsAsync(
-                    roleManager: roleManager,
+                    _dbContext: _dbContext,
                     "PLATFORM_ADMIN"
                 );
 
