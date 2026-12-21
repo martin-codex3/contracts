@@ -19,7 +19,7 @@ public static class ApplicationUserEndPoints
         group.MapGet("/", (ApplicationDbContext context) => "Hello world here");
 
         // the handler
-        ApplicationUserHandler appHandler = new();
+        ApplicationUserHandler userHandler = new();
 
         group.MapPost(
             "/",
@@ -35,6 +35,28 @@ public static class ApplicationUserEndPoints
                 if (!validationResult.IsValid)
                 {
                     return Results.ValidationProblem(validationResult.ToDictionary());
+                }
+
+                // we will first check if the user already exists
+                bool userExists = await userHandler.CheckIfUserExistsAsync(
+                    createaccount: createaccount,
+                    userManager: userManager
+                );
+
+                if (userExists)
+                {
+                    return Results.Problem(detail: "User with that email already exists");
+                }
+
+                // we will also check if the organisation already exists
+                bool organisationExists = await userHandler.CheckIfOrganisationExistsAsync(
+                    _dbContext: _dbContext,
+                    createaccount: createaccount
+                );
+
+                if (organisationExists)
+                {
+                    return Results.Problem("Organisation email already exists");
                 }
             }
         );
