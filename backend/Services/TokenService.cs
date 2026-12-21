@@ -19,7 +19,7 @@ public class TokenService(IOptions<JwtSettings> jwtSettings)
         IEnumerable<string> roles
     )
     {
-        var expiresAt = DateTime.Now.AddMinutes(_settings.ExpiryMinutes);
+        var expiresAt = DateTime.UtcNow.AddMinutes(_settings.ExpiryMinutes);
 
         // we will create the token claims here
         var claims = new List<Claim>

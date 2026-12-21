@@ -169,9 +169,15 @@ public class ApplicationUserHandler
         IList<string> role = await userManager.GetRolesAsync(user);
 
         // we will attempt to getc the organisation here
-        var organisation = await _dbContext.OrganisationMembers.SingleAsync(x =>
-            x.ApplicationUserId == user.Id
-        );
+        OrganisationMember? organisation = await _dbContext
+            .OrganisationMembers.AsNoTracking()
+            .Include(x => x.Organisation)
+            .SingleOrDefaultAsync(x => x.ApplicationUserId == user.Id);
+
+        if (organisation is null)
+        {
+            return Results.NotFound();
+        }
 
         (string token, DateTime expiresAt) = tokenService.CreateToken(
             applicationUser: user,

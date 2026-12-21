@@ -42,6 +42,8 @@ builder.Services.AddScoped<TokenService>();
 var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>()
     ?? throw new InvalidOperationException("Failed to read the jwtsettings");
 
+builder.Services.AddOptions<JwtSettings>().Bind(builder.Configuration.GetSection("JwtSettings"));
+
 // configuring jwt authentication
 builder
     .Services.AddAuthentication(options =>
