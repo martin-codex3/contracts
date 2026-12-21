@@ -1,4 +1,5 @@
 using backend.Dtos.Accounts;
+using backend.Handlers.ApplicationUsers;
 using backend.Models;
 using backend.Validations.Accounts;
 using FluentValidation;
@@ -19,35 +20,12 @@ public static class ApplicationUserEndPoints
 
         group.MapPost(
             "/",
-            async (
-                IValidator<CreateaccountDto> Validator,
-                ApplicationDbContext _dbContext,
-                UserManager<ApplicationUser> userManager,
-                CreateaccountDto createaccount
-            ) =>
+            async (IValidator<CreateaccountDto> validator, ApplicationDbContext _dbContext) =>
             {
-                // we will first create the transaction here
-                // this transaction will enable rollbacks incase there are failures
-                IDbContextTransaction transiaction =
-                    await _dbContext.Database.BeginTransactionAsync();
-                ValidationResult validationResult = await Validator.ValidateAsync(createaccount);
+                // we will get the controller here
+                var handler = new ApplicationUserHandler(_dbContext: _dbContext);
 
-                if (!validationResult.IsValid)
-                {
-                    return validationResult.ToDictionary();
-                }
-
-                // we will first check if the application user exists
-                ApplicationUser? applicationUser = await userManager.FindByEmailAsync(
-                    createaccount.Email
-                );
-
-                if (applicationUser is not null)
-                {
-                    return Results.Problem(detail: "That email has already been registered");
-                }
-
-                // we will also check the organisations email here
+                handler.HelloWorld();
             }
         );
 
