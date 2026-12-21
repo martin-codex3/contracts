@@ -58,19 +58,28 @@ public static class ApplicationUserEndPoints
 
                 if (organisationExists)
                 {
-                    return Results.Problem("Organisation email already exists");
+                    return Results.Problem("Organisation that email already exists");
                 }
 
                 // we will check if the role exists
                 bool roleExists = await userHandler.CheckIfRoleExistsAsync(
                     roleManager: roleManager,
-                    "Platform Administrator"
+                    "PLATFORM_ADMIN"
                 );
 
                 if (!roleExists)
                 {
-                    return Results.Problem(detail: "Role with that does not exists")
-                };
+                    return Results.Problem(detail: "Role with that name does not exists");
+                }
+
+                // we will create the account here
+                var newAccount = await userHandler.CreateApplicationUserAsync(
+                    _dbContext,
+                    userManager,
+                    createaccount
+                );
+
+                return Results.Ok(newAccount);
             }
         );
 

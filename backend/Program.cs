@@ -2,6 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Text;
 using backend.EndPoints.ApplicationsUsers;
 using backend.Models;
+using backend.Models.ApplicationRoles;
 using backend.Services;
 using backend.Validations.Accounts;
 using FluentValidation;
@@ -12,7 +13,8 @@ using Microsoft.IdentityModel.Tokens;
 var builder = WebApplication.CreateBuilder(args);
 
 builder
-    .Services.AddIdentityApiEndpoints<ApplicationUser>()
+    .Services.AddIdentityCore<ApplicationUser>()
+    .AddRoles<ApplicationRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddAuthentication();
