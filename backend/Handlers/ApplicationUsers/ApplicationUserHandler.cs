@@ -3,6 +3,7 @@ using backend.Models;
 using backend.Models.ApplicationRoles;
 using backend.Models.OrganisationMembers;
 using backend.Models.Organisations;
+using backend.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
@@ -143,6 +144,35 @@ public class ApplicationUserHandler
         await _dbContext.SaveChangesAsync();
 
         await transaction.CommitAsync();
+
+        return Results.Ok();
+    }
+
+    // this will login the user
+    public async Task<IResult> LoginUserAsync(
+        UserManager<ApplicationUser> userManager,
+        CreateaccountDto createaccount,
+        TokenService tokenService,
+        ApplicationDbContext _dbContext
+    )
+    {
+        // we will first get the user based on the passed email
+        var user = await userManager.FindByEmailAsync(createaccount.Email);
+
+        if (user == null || !await userManager.CheckPasswordAsync(user, createaccount.Password))
+        {
+            return Results.Unauthorized();
+        }
+
+        // we will get the role here
+        IList<string> role = await userManager.GetRolesAsync(user);
+
+        // we will attempt to getc the organisation here
+        var organisation = _dbContext.OrganisationMembers.Select(x =>
+            x.ApplicationUserId == user.Id
+        );
+
+        Console.WriteLine(organisation);
 
         return Results.Ok();
     }
