@@ -1,8 +1,11 @@
 using backend.Dtos.Accounts;
 using backend.Models;
+using backend.Models.ApplicationRoles;
+using backend.Models.OrganisationMembers;
 using backend.Models.Organisations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace backend.Handlers.ApplicationUsers;
 
@@ -39,5 +42,86 @@ public class ApplicationUserHandler
         }
 
         return false;
+    }
+
+    // This will check if the a role exists
+    public async Task<bool> CheckIfRoleExistsAsync(
+        RoleManager<ApplicationRole> roleManager,
+        string roleName
+    )
+    {
+        var role = await roleManager.FindByNameAsync(roleName);
+
+        if (role is null)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    // This will create the user account
+    public async Task<IResult> CreateApplicationUserAsync(
+        ApplicationDbContext _dbContext,
+        UserManager<ApplicationUser> userManager,
+        string roleName,
+        CreateaccountDto createaccount
+    )
+    {
+        IDbContextTransaction transaction = await _dbContext.Database.BeginTransactionAsync();
+
+        ApplicationUser applicationUser = new()
+        {
+            FirstName = createaccount.FirstName,
+            LastName = createaccount.LastName,
+            Email = createaccount.Email,
+            PhoneNumber = createaccount.PhoneNumber,
+            UserName = createaccount.Email,
+            NormalizedEmail = createaccount.Email.ToUpper(),
+            NormalizedUserName = createaccount.Email.ToUpper(),
+        };
+
+        IdentityResult result = await userManager.CreateAsync(
+            applicationUser,
+            createaccount.Password
+        );
+
+        if (!result.Succeeded)
+        {
+            await transaction.RollbackAsync();
+            return Results.BadRequest(result.Errors.Select(x => x.Description));
+        }
+
+        // we will check if the roles exists here
+        await userManager.AddToRoleAsync(applicationUser, "Platform Administrator");
+
+        // we will create the organisation here
+        Organisation organisation = new()
+        {
+            OrganisationName = createaccount.OrganisationName,
+            OrganisationPhoneNumber = createaccount.OrganisationPhoneNumber,
+            OrganisationType = createaccount.OrganisationType,
+            EmailAddress = createaccount.Email,
+            Country = createaccount.Country,
+            Address = createaccount.Address,
+            Industry = createaccount.Industry,
+        };
+
+        await _dbContext.AddAsync(organisation);
+        await _dbContext.SaveChangesAsync();
+
+        OrganisationMember organisationMember = new()
+        {
+            ApplicationUser = applicationUser,
+            Organisation = organisation,
+            CreatedDate = DateTime.UtcNow,
+        };
+
+        await _dbContext.AddAsync(organisationMember);
+        await _dbContext.SaveChangesAsync();
+
+        await transaction.CommitAsync();
+
+        return Results.Ok();
     }
 }
