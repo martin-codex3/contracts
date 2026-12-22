@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { TabState } from '#lib/shared/shared.svelte.ts';
+	import { fly } from 'svelte/transition';
 	import StyledButtonComponent from '../buttons/StyledButtonComponent.svelte';
 	import TextInputComponent from '../inputs/TextInputComponent.svelte';
 

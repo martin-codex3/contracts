@@ -14,7 +14,11 @@
 		<label for={label} class="first-letter:capitalize">{label}</label>
 	{/if}
 
-	<select {placeholder} id={label} class={[fieldError ? '' : '']}>
+	<select
+		{placeholder}
+		id={label}
+		class="mt-1 w-full rounded-lg border border-gray-300 py-3 transition duration-200 focus:border-primary-main-blue focus:ring-1 focus:ring-primary-main-blue focus:outline-none"
+	>
 		{@render children()}
 	</select>
 	{#if fieldError}
