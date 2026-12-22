@@ -12,7 +12,7 @@
 
 @font-face {
     font-family: GoogleSans-Medium;
-    src: url("/fonts/GoogleSans-Medium.ttf");
+    src: url("/fonts/GoogleSans_17pt-Medium.ttf");
     font-weight: 400 900;
     font-style: normal;
 }
@@ -20,7 +20,7 @@
 /* for the regular fornts here */
 @font-face {
     font-family: GoogleSans-Regular;
-    src: url("/fonts/GoogleSans-Regular.ttf");
-    font-weight: 400 900;
+    src: url("/fonts/GoogleSans_17pt-Regular.ttf");
+    font-weight: 500 900;
     font-style: normal;
 }

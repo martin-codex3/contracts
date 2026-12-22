@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LoginFormComponent from '#lib/components/forms/LoginFormComponent.svelte';
 	import IconNumbers1 from '@iconify-svelte/tabler/number-1';
 	import IconNumbers2 from '@iconify-svelte/tabler/number-2';
 </script>
@@ -7,28 +8,23 @@
 	<title>Authentication</title>
 </svelte:head>
 
-<div class="flex h-screen items-center justify-center">
+<div class="flex h-screen items-center justify-center overflow-hidden">
 	<div
-		class="h-[calc(100vh-2rem)] w-2xl space-y-10 rounded-[40px] border border-primary-main-gray bg-white px-10 py-5"
+		class="flex h-[calc(100vh-2rem)] w-2xl flex-col justify-between space-y-10 rounded-[40px] border border-primary-main-gray bg-white px-14 py-5"
 	>
 		<!-- for the header -->
-		<div>
+		<div class="">
 			<div>
-				<h1 class="font-primary-main-medium text-2xl capitalize">contract portal</h1>
+				<h1 class="font-primary-main-medium text-3xl capitalize">contract's portal</h1>
 			</div>
 		</div>
 
-		<!-- for the buttons here  -->
+		<div class="min-h-0 w-full scrollbar-thin overflow-auto px-6 py-5">
+			<LoginFormComponent />
+		</div>
 
-		<!-- for the form here -->
 		<div>
-			<form action="" method="post">
-				<div class="input__wrapper">
-					<div>
-						<input type="text" name="" id="" class="w-full" />
-					</div>
-				</div>
-			</form>
+			<h1>footer</h1>
 		</div>
 	</div>
 </div>
