@@ -185,6 +185,9 @@ importers:
 
   .:
     dependencies:
+      '@iconify-svelte/svg-spinners':
+        specifier: gitlab:iconify-icons/svelte#svg-spinners
+        version: https://gitlab.com/iconify-icons/svelte/-/archive/66eac294894020c87774191f0b5ca7a59247c5c5/svelte-66eac294894020c87774191f0b5ca7a59247c5c5.tar.gz(svelte@5.61.1(@typescript-eslint/types@8.76.0))
       '@iconify-svelte/tabler':
         specifier: gitlab:iconify-icons/svelte#tabler
         version: https://gitlab.com/iconify-icons/svelte/-/archive/35f29b355a223579ef39a690af60c0ecc884a379/svelte-35f29b355a223579ef39a690af60c0ecc884a379.tar.gz(svelte@5.61.1(@typescript-eslint/types@8.76.0))
@@ -322,6 +325,10 @@ packages:
   '@humanwhocodes/retry@0.4.3':
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
+
+  '@iconify-svelte/svg-spinners@https://gitlab.com/iconify-icons/svelte/-/archive/66eac294894020c87774191f0b5ca7a59247c5c5/svelte-66eac294894020c87774191f0b5ca7a59247c5c5.tar.gz':
+    resolution: {gitHosted: true, integrity: sha512-K9ek/iQdLUq/JV+ZM5tTuQofzv2ZdZeDtTF5SMoKiSg4DsvnczFZEvTOxTXIUUStDfq8fXNl3zCi0Ow+MjFUjw==, tarball: https://gitlab.com/iconify-icons/svelte/-/archive/66eac294894020c87774191f0b5ca7a59247c5c5/svelte-66eac294894020c87774191f0b5ca7a59247c5c5.tar.gz}
+    version: 1.0.0
 
   '@iconify-svelte/tabler@https://gitlab.com/iconify-icons/svelte/-/archive/35f29b355a223579ef39a690af60c0ecc884a379/svelte-35f29b355a223579ef39a690af60c0ecc884a379.tar.gz':
     resolution: {gitHosted: true, integrity: sha512-g8e0SkjrTPa11cP5h1jIp13enYwZrgUoeAqGptCy5RF2sItZ1Cjak0eCYLrnUN77pmddYMzOczr+twVMBdLP/g==, tarball: https://gitlab.com/iconify-icons/svelte/-/archive/35f29b355a223579ef39a690af60c0ecc884a379/svelte-35f29b355a223579ef39a690af60c0ecc884a379.tar.gz}
@@ -1577,6 +1584,12 @@ snapshots:
   '@humanwhocodes/module-importer@1.0.1': {}
 
   '@humanwhocodes/retry@0.4.3': {}
+
+  '@iconify-svelte/svg-spinners@https://gitlab.com/iconify-icons/svelte/-/archive/66eac294894020c87774191f0b5ca7a59247c5c5/svelte-66eac294894020c87774191f0b5ca7a59247c5c5.tar.gz(svelte@5.61.1(@typescript-eslint/types@8.76.0))':
+    dependencies:
+      '@iconify/css-svelte': 1.0.3(svelte@5.61.1(@typescript-eslint/types@8.76.0))
+    transitivePeerDependencies:
+      - svelte
 
   '@iconify-svelte/tabler@https://gitlab.com/iconify-icons/svelte/-/archive/35f29b355a223579ef39a690af60c0ecc884a379/svelte-35f29b355a223579ef39a690af60c0ecc884a379.tar.gz(svelte@5.61.1(@typescript-eslint/types@8.76.0))':
     dependencies:
