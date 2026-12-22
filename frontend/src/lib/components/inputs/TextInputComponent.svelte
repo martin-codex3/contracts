@@ -5,9 +5,10 @@
 		value: string;
 		placeholder: string;
 		fieldError: string;
+		name: string;
 	}
 
-	const { type, label, value, placeholder, fieldError }: Props = $props();
+	const { type, label, value, placeholder, fieldError, name }: Props = $props();
 </script>
 
 <div>
@@ -19,6 +20,7 @@
 		{type}
 		{placeholder}
 		{value}
+		{name}
 		id={label}
 		class="mt-1 w-full rounded-lg border border-gray-300 py-3 transition duration-200 focus:border-primary-main-blue focus:ring-1 focus:ring-primary-main-blue focus:outline-none"
 	/>

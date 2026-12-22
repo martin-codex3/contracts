@@ -4,9 +4,10 @@
 		placeholder?: string;
 		fieldError?: string;
 		children?: any;
+		name: string;
 	}
 
-	const { label, placeholder, fieldError, children }: Props = $props();
+	const { label, placeholder, fieldError, name, children }: Props = $props();
 </script>
 
 <div>
@@ -17,6 +18,7 @@
 	<select
 		{placeholder}
 		id={label}
+		{name}
 		class="mt-1 w-full rounded-lg border border-gray-300 py-3 transition duration-200 focus:border-primary-main-blue focus:ring-1 focus:ring-primary-main-blue focus:outline-none"
 	>
 		{@render children()}

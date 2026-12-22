@@ -40,6 +40,7 @@
 							placeholder="John"
 							value=""
 							fieldError=""
+							name="firstName"
 							label="First name"
 						/>
 
@@ -48,6 +49,7 @@
 							placeholder="Doe"
 							value=""
 							fieldError=""
+							name="lastName"
 							label="Last name"
 						/>
 					</div>
@@ -58,6 +60,7 @@
 							placeholder="user@example.com"
 							value=""
 							fieldError=""
+							name="email"
 							label="Email"
 						/>
 
@@ -66,6 +69,7 @@
 							placeholder=""
 							value=""
 							fieldError=""
+							name="phoneNumber"
 							label="Phone number"
 						/>
 					</div>
@@ -76,6 +80,7 @@
 							placeholder=""
 							value=""
 							fieldError=""
+							name="organisationName"
 							label="Organisation name"
 						/>
 
@@ -84,6 +89,7 @@
 							placeholder=""
 							value=""
 							fieldError=""
+							name="organisationType"
 							label="Organisation type"
 						/>
 					</div>
@@ -94,6 +100,7 @@
 							placeholder=""
 							value=""
 							fieldError=""
+							name="industry"
 							label="Industry"
 						/>
 
@@ -102,6 +109,7 @@
 							placeholder=""
 							value=""
 							fieldError=""
+							name="emailAddress"
 							label="Email address"
 						/>
 					</div>
@@ -112,15 +120,36 @@
 							placeholder=""
 							value=""
 							fieldError=""
+							name="organisationPhoneNumber"
 							label="Organisation phone"
 						/>
 
-						<SelectInputComponent placeholder="" fieldError="" label="Email address">
+						<SelectInputComponent name="country" placeholder="" fieldError="" label="Email address">
 							<option value="">Select option</option>
 							{#each getCountryDataList() as country}
-								<option value="">{country.name}</option>
+								<option value={country.name}>{country.name}</option>
 							{/each}
 						</SelectInputComponent>
+					</div>
+
+					<div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+						<TextInputComponent
+							type="text"
+							placeholder=""
+							name="address"
+							value=""
+							fieldError=""
+							label="Address"
+						/>
+
+						<TextInputComponent
+							type="password"
+							placeholder=""
+							value=""
+							fieldError=""
+							name="password"
+							label="Password"
+						/>
 					</div>
 
 					<StyledButtonComponent title="create account" />
