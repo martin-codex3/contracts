@@ -21,7 +21,7 @@
 			<form action="">
 				<div class="form__input__wrapper space-y-7">
 					<TextInputComponent
-						type="text"
+						type="email"
 						placeholder="user@gmail.com"
 						value=""
 						fieldError=""

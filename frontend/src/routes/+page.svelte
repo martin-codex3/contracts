@@ -10,7 +10,7 @@
 
 <div class="flex h-screen items-center justify-center overflow-hidden px-5 lg:px-0">
 	<div
-		class="mx-auto flex h-[calc(100vh-2rem)] w-full max-w-2xl flex-col justify-between space-y-10 rounded-[40px] border border-primary-main-gray bg-white px-5 py-5 md:px-10 lg:px-20"
+		class="mx-auto flex h-[calc(100vh-2rem)] w-full max-w-2xl flex-col justify-between space-y-5 rounded-[40px] border border-primary-main-gray bg-white px-5 py-5 md:px-10 lg:px-10"
 	>
 		<!-- for the header -->
 		<div class="">

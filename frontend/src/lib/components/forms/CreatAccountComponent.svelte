@@ -22,18 +22,72 @@
 					<div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
 						<TextInputComponent
 							type="text"
-							placeholder="user@gmail.com"
+							placeholder="John"
+							value=""
+							fieldError=""
+							label="First name"
+						/>
+
+						<TextInputComponent
+							type="text"
+							placeholder="Doe"
+							value=""
+							fieldError=""
+							label="Last name"
+						/>
+					</div>
+
+					<div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+						<TextInputComponent
+							type="email"
+							placeholder="user@example.com"
 							value=""
 							fieldError=""
 							label="Email"
 						/>
 
 						<TextInputComponent
-							type="password"
-							placeholder="user@gmail.com"
+							type="text"
+							placeholder=""
 							value=""
 							fieldError=""
-							label="Password"
+							label="Phone number"
+						/>
+					</div>
+
+					<div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+						<TextInputComponent
+							type="text"
+							placeholder=""
+							value=""
+							fieldError=""
+							label="Organisation name"
+						/>
+
+						<TextInputComponent
+							type="text"
+							placeholder=""
+							value=""
+							fieldError=""
+							label="Organisation type"
+						/>
+					</div>
+
+					<div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+						<TextInputComponent
+							type="text"
+							placeholder=""
+							value=""
+							fieldError=""
+							label="Industry"
+						/>
+
+						<TextInputComponent
+							type="email"
+							placeholder=""
+							value=""
+							fieldError=""
+							label="Email address"
 						/>
 					</div>
 
