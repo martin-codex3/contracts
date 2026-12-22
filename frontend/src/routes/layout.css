@@ -1,2 +1,25 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
+
+@theme {
+    --font-primary-main-regular: GoogleSans-Regular;
+    --font-primary-main-medium: GoogleSans-Medium;
+    --color-primary-main-green: #1DB954;
+    --color-primary-main-white:#FFFFFF;
+    --color-primary-main-black: #191414;
+}
+
+@font-face {
+    font-family: GoogleSans-Medium;
+    src: url("/fonts/GoogleSans-Medium.ttf");
+    font-weight: 400 900;
+    font-style: normal;
+}
+
+/* for the regular fornts here */
+@font-face {
+    font-family: GoogleSans-Regular;
+    src: url("/fonts/GoogleSans-Regular.ttf");
+    font-weight: 400 900;
+    font-style: normal;
+}
