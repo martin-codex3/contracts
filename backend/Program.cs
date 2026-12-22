@@ -17,6 +17,9 @@ builder
     .AddRoles<ApplicationRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
+// for the cors
+var AllowedOrigins = "_allowedOrigins";
+
 builder.Services.AddAuthentication();
 builder.Services.AddAuthorization();
 builder.Services.AddProblemDetails();
@@ -37,6 +40,14 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 // the token service here
 builder.Services.AddScoped<TokenService>();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: AllowedOrigins, policy =>
+    {
+        policy.WithOrigins("http://localhost:5173/");
+    });
+});
 
 // we will register the jwtsettings
 var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>()
@@ -78,6 +89,8 @@ if (app.Environment.IsDevelopment())
         options.SwaggerEndpoint("/openapi/v1.json", "Contract Management");
     });
 }
+
+app.UseCors(AllowedOrigins);
 
 app.UseAuthentication();
 app.UseAuthorization();
