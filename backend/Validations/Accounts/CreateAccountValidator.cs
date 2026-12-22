@@ -28,6 +28,46 @@ public class CreateAccountValidator : AbstractValidator<CreateaccountDto>
                 }
             )
             .WithMessage("The provided email already exists for another account!");
+
+        RuleFor(x => x.EmailAddress)
+            .NotNull()
+            .NotEmpty()
+            .EmailAddress()
+            .MustAsync(
+                async (Email, cancellationToken) =>
+                {
+                    bool emailExists = await _dbContext.ApplicationUsers.AnyAsync(
+                        x => x.Email == Email,
+                        cancellationToken
+                    );
+
+                    return !emailExists;
+                }
+            )
+            .WithMessage("The provided email already exists for another account!");
+
         RuleFor(x => x.PhoneNumber).NotNull().NotEmpty().MinimumLength(10).MaximumLength(10);
+        RuleFor(x => x.OrganisationPhoneNumber)
+            .NotNull()
+            .NotEmpty()
+            .MinimumLength(10)
+            .MaximumLength(10);
+        RuleFor(x => x.OrganisationName)
+            .NotNull()
+            .NotEmpty()
+            .MustAsync(
+                async (organisationName, cancellationToken) =>
+                {
+                    bool nameExists = await _dbContext.Organisations.AnyAsync(
+                        x => x.OrganisationName == organisationName,
+                        cancellationToken
+                    );
+
+                    return !nameExists;
+                }
+            )
+            .WithMessage("Organisation with that name already registered");
+        RuleFor(x => x.Country).NotNull().NotEmpty();
+        RuleFor(x => x.Address).NotNull().NotEmpty();
     }
 }
