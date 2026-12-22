@@ -1,16 +1,15 @@
 <script lang="ts">
 	import LoginFormComponent from '#lib/components/forms/LoginFormComponent.svelte';
-	import IconNumbers1 from '@iconify-svelte/tabler/number-1';
-	import IconNumbers2 from '@iconify-svelte/tabler/number-2';
+	import { TabState } from '#lib/shared/shared.svelte.ts';
 </script>
 
 <svelte:head>
 	<title>Authentication</title>
 </svelte:head>
 
-<div class="flex h-screen items-center justify-center overflow-hidden">
+<div class="flex h-screen items-center justify-center overflow-hidden px-5 lg:px-0">
 	<div
-		class="flex h-[calc(100vh-2rem)] w-2xl flex-col justify-between space-y-10 rounded-[40px] border border-primary-main-gray bg-white px-14 py-5"
+		class="mx-auto flex h-[calc(100vh-2rem)] w-full max-w-2xl flex-col justify-between space-y-10 rounded-[40px] border border-primary-main-gray bg-white px-5 py-5 md:px-10 lg:px-20"
 	>
 		<!-- for the header -->
 		<div class="">
@@ -19,12 +18,12 @@
 			</div>
 		</div>
 
-		<div class="min-h-0 w-full scrollbar-thin overflow-auto px-6 py-5">
-			<LoginFormComponent />
-		</div>
-
-		<div>
-			<h1>footer</h1>
+		<div class="h-full flex-1 scrollbar-thin overflow-auto px-6">
+			{#if !TabState.toggleTab}
+				<LoginFormComponent />
+			{:else}
+				<h1>hey</h1>
+			{/if}
 		</div>
 	</div>
 </div>

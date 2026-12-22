@@ -20,7 +20,7 @@
 		{placeholder}
 		{value}
 		id={label}
-		class="mt-1 w-full rounded-lg border border-gray-300 py-3 transition duration-200 focus:border-primary-main-green focus:ring-1 focus:ring-primary-main-green focus:outline-none"
+		class="mt-1 w-full rounded-lg border border-gray-300 py-3 transition duration-200 focus:border-primary-main-blue focus:ring-1 focus:ring-primary-main-blue focus:outline-none"
 	/>
 	{#if fieldError}
 		<span class="text-sm text-red-600">{fieldError}</span>

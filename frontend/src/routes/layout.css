@@ -4,16 +4,17 @@
 @theme {
     --font-primary-main-regular: GoogleSans-Regular;
     --font-primary-main-medium: GoogleSans-Medium;
-    --color-primary-main-green: #1ED760;
+    --color-primary-main-blue: #0066CC;
     --color-primary-main-white:#FFFFFF;
     --color-primary-main-black: #121212;
     --color-primary-main-gray: #e6e6e6;
+    --color-primary-light-gray: #F5F5F7;
 }
 
 @font-face {
     font-family: GoogleSans-Medium;
     src: url("/fonts/GoogleSans_17pt-Medium.ttf");
-    font-weight: 400 900;
+    font-weight: 500 900;
     font-style: normal;
 }
 
@@ -21,6 +22,6 @@
 @font-face {
     font-family: GoogleSans-Regular;
     src: url("/fonts/GoogleSans_17pt-Regular.ttf");
-    font-weight: 500 900;
+    font-weight: 400 900;
     font-style: normal;
 }
