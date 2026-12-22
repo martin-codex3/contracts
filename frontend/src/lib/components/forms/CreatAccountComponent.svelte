@@ -7,6 +7,13 @@
 	import TextInputComponent from '../inputs/TextInputComponent.svelte';
 	import IconArrowBack from '@iconify-svelte/tabler/chevron-left';
 	import { getCountryDataList } from 'countries-list';
+	import type { FormProp } from '#lib/types/forms/form_prop.ts';
+
+	interface Props {
+		form: FormProp | null;
+	}
+
+	let { form }: Props = $props();
 
 	const handleToggleIndex = () => {
 		TabState.toggleTab = false;
@@ -16,6 +23,12 @@
 
 	// we will handle the incomming errors here
 	let errorTitle: string = $state('');
+
+	$effect(() => {
+		if (form?.problem) {
+			errorTitle = form?.problem?.title;
+		}
+	});
 </script>
 
 <div class="space-y-10">
@@ -49,11 +62,11 @@
 						isCreatingAccount = false;
 
 						if (result.type === 'error') {
-							toast.error('Mate an error');
+							toast.error(errorTitle);
 						}
 
 						if (result.type === 'failure') {
-							toast.error('Mate another error');
+							toast.error(errorTitle);
 						}
 
 						if (result.type === 'success') {

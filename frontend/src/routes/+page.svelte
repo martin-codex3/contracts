@@ -2,6 +2,9 @@
 	import CreatAccountComponent from '#lib/components/forms/CreatAccountComponent.svelte';
 	import LoginFormComponent from '#lib/components/forms/LoginFormComponent.svelte';
 	import { TabState } from '#lib/shared/shared.svelte.ts';
+	import type { PageProps } from './$types';
+
+	let { form }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -23,7 +26,7 @@
 			{#if !TabState.toggleTab}
 				<LoginFormComponent />
 			{:else}
-				<CreatAccountComponent />
+				<CreatAccountComponent {form} />
 			{/if}
 		</div>
 	</div>
