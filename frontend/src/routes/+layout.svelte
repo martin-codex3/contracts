@@ -11,7 +11,7 @@
 	<title>Contracts Portal</title>
 </svelte:head>
 
-<Toaster />
+<Toaster richColors position="top-right" />
 <main class="min-h-screen">
 	{@render children()}
 </main>

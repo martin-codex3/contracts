@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { TabState } from '#lib/shared/shared.svelte.ts';
+	import { enhance } from '$app/forms';
+	import { toast } from 'svelte-sonner';
 	import StyledButtonComponent from '../buttons/StyledButtonComponent.svelte';
 	import SelectInputComponent from '../inputs/SelectInputComponent.svelte';
 	import TextInputComponent from '../inputs/TextInputComponent.svelte';
@@ -9,6 +11,8 @@
 	const handleToggleIndex = () => {
 		TabState.toggleTab = false;
 	};
+
+	let isCreatingAccount: boolean = $state(false);
 </script>
 
 <div class="space-y-10">
@@ -32,7 +36,29 @@
 	</div>
 	<div class="space-y-3">
 		<div>
-			<form action="">
+			<form
+				action="?/createAccount"
+				method="POST"
+				use:enhance={() => {
+					isCreatingAccount = true;
+					return async ({ result, update }) => {
+						await update();
+						isCreatingAccount = false;
+
+						if (result.type === 'error') {
+							toast.error('Mate an error');
+						}
+
+						if (result.type === 'failure') {
+							toast.error('Mate another error');
+						}
+
+						if (result.type === 'success') {
+							toast.success('Mate we are good to go');
+						}
+					};
+				}}
+			>
 				<div class="form__input__wrapper space-y-7">
 					<div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
 						<TextInputComponent
