@@ -10,5 +10,5 @@ export interface CreateAccount {
     organisationPhoneNumber: string;
     country: string;
     address: string;
-    password: string
+    password: string;
 }

@@ -13,6 +13,9 @@
 	};
 
 	let isCreatingAccount: boolean = $state(false);
+
+	// we will handle the incomming errors here
+	let errorTitle: string = $state('');
 </script>
 
 <div class="space-y-10">

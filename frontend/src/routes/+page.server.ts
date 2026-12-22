@@ -1,6 +1,8 @@
-import type { Actions } from "@sveltejs/kit";
+import { fail, type Actions } from "@sveltejs/kit";
 import { BACKEND_API_ENDPOINT } from "$app/env/private";
 import type { CreateAccount } from "#lib/types/auth/create_acount.ts";
+import type { ValidationErrors } from "#lib/types/validations/validation_errors.ts";
+
 
 export const actions: Actions = {
     createAccount: async ({ request, fetch }) => {
@@ -18,25 +20,37 @@ export const actions: Actions = {
         const organisationPhoneNumber = data.get("organisationPhoneNumber")?.toString().trim() ?? "";
         const country = data.get("country")?.toString().trim() ?? "";
         const address = data.get("address")?.toString().trim() ?? "";
-        const password = data.get("password")?.toString().trim() ?? "";
+        const password = data.get("password")?.toString() ?? "";
 
         // for the payload here 
         const payload: CreateAccount = {
-            firstName: firstName,
-            lastName: lastName,
-            email: email,
-            emailAddress: emailAddress,
-            phoneNumber: phoneNumber,
-            address: address,
-            country: country,
-            organisationName: organisationName,
-            organisationPhoneNumber: organisationPhoneNumber,
-            organisationType: organisationType,
-            password: password,
-            industry: industry
+            firstName,
+            lastName,
+            email,
+            emailAddress,
+            phoneNumber,
+            address,
+            country,
+            organisationName,
+            organisationPhoneNumber,
+            organisationType,
+            password,
+            industry
         }
 
-        console.log(payload);
+
+        const response = await fetch(`${BACKEND_API_ENDPOINT}/api/accounts/create-account`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+
+
+        if (!response.ok) {
+            const problem: ValidationErrors = await response.json();
+            console.log(problem);
+            return fail(response.status, { problem });
+        }
 
         return { success: true }
     }
