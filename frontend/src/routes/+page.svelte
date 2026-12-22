@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CreatAccountComponent from '#lib/components/forms/CreatAccountComponent.svelte';
 	import LoginFormComponent from '#lib/components/forms/LoginFormComponent.svelte';
 	import { TabState } from '#lib/shared/shared.svelte.ts';
 </script>
@@ -22,7 +23,7 @@
 			{#if !TabState.toggleTab}
 				<LoginFormComponent />
 			{:else}
-				<h1>hey</h1>
+				<CreatAccountComponent />
 			{/if}
 		</div>
 	</div>
