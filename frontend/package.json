@@ -42,7 +42,7 @@
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "^12.21.0",
+			"version": "^12.30.1",
 			"onFail": "download"
 		},
 		"runtime": {
@@ -50,5 +50,8 @@
 			"version": "^26.13.0",
 			"onFail": "download"
 		}
+	},
+	"dependencies": {
+		"svelte-sonner": "^1.2.3"
 	}
 }

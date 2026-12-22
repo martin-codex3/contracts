@@ -4,9 +4,10 @@
 @theme {
     --font-primary-main-regular: GoogleSans-Regular;
     --font-primary-main-medium: GoogleSans-Medium;
-    --color-primary-main-green: #1DB954;
+    --color-primary-main-green: #1ED760;
     --color-primary-main-white:#FFFFFF;
-    --color-primary-main-black: #191414;
+    --color-primary-main-black: #121212;
+    --color-primary-main-gray: #e6e6e6;
 }
 
 @font-face {
