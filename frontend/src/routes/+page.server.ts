@@ -50,6 +50,15 @@ export const actions: Actions = {
             return fail(response.status, { problem });
         }
 
+        if (response.ok) {
+            const payload = await response.json();
+            console.log(payload);
+        }
+
         return { success: true }
+    },
+
+    loginUser: async ({ request, fetch }) => {
+        console.log("We are hitting here mate")
     }
 }

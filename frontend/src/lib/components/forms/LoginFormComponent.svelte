@@ -26,6 +26,7 @@
 						placeholder="user@gmail.com"
 						value=""
 						fieldError=""
+						name="email"
 						label="Email"
 					/>
 
@@ -34,6 +35,7 @@
 						placeholder="user@gmail.com"
 						value=""
 						fieldError=""
+						name="password"
 						label="Password"
 					/>
 
