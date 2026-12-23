@@ -2,6 +2,6 @@ export interface ValidationErrors {
     type: string;
     title: string;
     status: string;
-    errors?: Record<string, string[]>;
-    traceId?: string;
+    errors: Record<string, string[]>;
+    traceId: string;
 }

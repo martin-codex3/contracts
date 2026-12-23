@@ -24,14 +24,23 @@
 
 	// we will handle the incomming errors here
 	let errorTitle: string = $state('');
+	let allErrors: any[] = $state([]);
 
 	$effect(() => {
 		if (form?.problem) {
 			errorTitle = form?.problem?.title;
 		}
+
+		if (form?.problem?.errors) {
+			allErrors = Object.entries(form?.problem?.errors);
+		}
 	});
 
-	const fieldError = $derived(form?.problem?.errors);
+	const fieldError = $derived((field: string) => {
+		return allErrors.find((e) => field === e[0]);
+	});
+
+	$inspect(fieldError('FirstName'));
 </script>
 
 <div class="space-y-10">
@@ -84,7 +93,7 @@
 							type="text"
 							placeholder="John"
 							value=""
-							fieldError={form?.problem?.errors?.FirstName.at(0) ?? ''}
+							fieldError={fieldError('FirstName')}
 							name="firstName"
 							label="First name"
 						/>
