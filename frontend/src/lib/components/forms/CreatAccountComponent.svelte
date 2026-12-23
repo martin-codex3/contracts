@@ -8,6 +8,7 @@
 	import IconArrowBack from '@iconify-svelte/tabler/chevron-left';
 	import { getCountryDataList } from 'countries-list';
 	import type { FormProp } from '#lib/types/forms/form_prop.ts';
+	import { derived } from 'svelte/store';
 
 	interface Props {
 		form: FormProp | null;
@@ -29,6 +30,8 @@
 			errorTitle = form?.problem?.title;
 		}
 	});
+
+	const fieldError = $derived(form?.problem?.errors);
 </script>
 
 <div class="space-y-10">
@@ -81,7 +84,7 @@
 							type="text"
 							placeholder="John"
 							value=""
-							fieldError=""
+							fieldError={form?.problem?.errors?.FirstName.at(0) ?? ''}
 							name="firstName"
 							label="First name"
 						/>
