@@ -27,9 +27,6 @@ builder.Services.AddProblemDetails();
 // for the open documentantions
 builder.Services.AddOpenApi();
 
-// we will register all the fluent validations here
-builder.Services.AddValidatorsFromAssemblyContaining<CreateAccountValidator>();
-
 // getting the connection string here
 var connectionString = builder.Configuration.GetConnectionString("ContractConnection")
     ?? throw new InvalidOperationException("Connection string not found or there is a problem");
@@ -56,6 +53,10 @@ var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSetting
     ?? throw new InvalidOperationException("Failed to read the jwtsettings");
 
 builder.Services.AddOptions<JwtSettings>().Bind(builder.Configuration.GetSection("JwtSettings"));
+
+// we will register all the fluent validations here
+builder.Services.AddValidatorsFromAssemblyContaining<CreateAccountValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<SignInValidations>();
 
 // configuring jwt authentication
 builder

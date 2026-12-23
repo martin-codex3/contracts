@@ -90,12 +90,19 @@ public static class ApplicationUserEndPoints
         group.MapPost(
             "/login",
             async (
+                IValidator<LoginDto> validator,
                 UserManager<ApplicationUser> userManager,
                 LoginDto login,
                 ApplicationDbContext _dbContext,
                 [FromServices] TokenService tokenService
             ) =>
             {
+                ValidationResult validationResult = await validator.ValidateAsync(login);
+
+                if (!validationResult.IsValid)
+                {
+                    return Results.ValidationProblem(validationResult.ToDictionary());
+                }
                 var results = await userHandler.LoginUserAsync(
                     userManager,
                     login,
