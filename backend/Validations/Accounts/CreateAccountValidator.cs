@@ -69,5 +69,6 @@ public class CreateAccountValidator : AbstractValidator<CreateaccountDto>
             .WithMessage("Organisation with that name already registered");
         RuleFor(x => x.Country).NotNull().NotEmpty();
         RuleFor(x => x.Address).NotNull().NotEmpty();
+        RuleFor(x => x.OrganisationType).NotNull().NotEmpty();
     }
 }
