@@ -24,7 +24,7 @@
 
 		<div class="h-full flex-1 scrollbar-thin overflow-auto px-6">
 			{#if !TabState.toggleTab}
-				<LoginFormComponent />
+				<LoginFormComponent {form} />
 			{:else}
 				<CreatAccountComponent {form} />
 			{/if}

@@ -3,9 +3,35 @@
 	import { fly } from 'svelte/transition';
 	import StyledButtonComponent from '../buttons/StyledButtonComponent.svelte';
 	import TextInputComponent from '../inputs/TextInputComponent.svelte';
+	import { enhance } from '$app/forms';
+	import type { FormProp } from '#lib/types/forms/form_prop.ts';
+	import { toast } from 'svelte-sonner';
+
+	interface Props {
+		form: FormProp | null;
+	}
+
+	let { form }: Props = $props();
+
+	let isSigningIn: boolean = $state(false);
+	let errorTitle: string = $state('');
 
 	const handleToggleIndex = () => {
 		TabState.toggleTab = true;
+	};
+
+	$effect(() => {
+		if (form?.problem) {
+			errorTitle = form?.problem?.title;
+		}
+
+		if (form?.problem?.detail) {
+			errorTitle = form.problem.detail;
+		}
+	});
+
+	const fieldError = (field: string) => {
+		return form?.problem?.errors?.[field]?.[0] ?? '';
 	};
 </script>
 
@@ -19,27 +45,49 @@
 	</div>
 	<div class="space-y-3">
 		<div>
-			<form action="">
+			<form
+				action="?/loginUser"
+				method="POST"
+				use:enhance={() => {
+					isSigningIn = true;
+					return async ({ result, update }) => {
+						await update({ reset: false });
+						isSigningIn = false;
+
+						if (result.type === 'error') {
+							toast.error(errorTitle);
+						}
+
+						if (result.type === 'failure') {
+							toast.error(errorTitle);
+						}
+
+						if (result.type === 'success') {
+							toast.success('Mate we are good to go');
+						}
+					};
+				}}
+			>
 				<div class="form__input__wrapper space-y-7">
 					<TextInputComponent
 						type="email"
 						placeholder="user@gmail.com"
 						value=""
-						fieldError=""
+						fieldError={fieldError('Email')}
 						name="email"
 						label="Email"
 					/>
 
 					<TextInputComponent
 						type="password"
-						placeholder="user@gmail.com"
+						placeholder=""
 						value=""
-						fieldError=""
+						fieldError={fieldError('Password')}
 						name="password"
 						label="Password"
 					/>
 
-					<StyledButtonComponent title="Log in" />
+					<StyledButtonComponent title="Log in" isLoading={isSigningIn} />
 				</div>
 			</form>
 		</div>

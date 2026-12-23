@@ -209,7 +209,7 @@
 						/>
 					</div>
 
-					<StyledButtonComponent title="create account" />
+					<StyledButtonComponent title="create account" isLoading={isCreatingAccount} />
 				</div>
 			</form>
 		</div>
