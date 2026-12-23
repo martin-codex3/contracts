@@ -19,7 +19,10 @@
 		{placeholder}
 		id={label}
 		{name}
-		class="mt-1 w-full rounded-lg border border-gray-300 py-3 transition duration-200 focus:border-primary-main-blue focus:ring-1 focus:ring-primary-main-blue focus:outline-none"
+		class={[
+			'mt-1 w-full rounded-lg border border-gray-300 py-3 transition duration-200 focus:border-primary-main-blue focus:ring-1 focus:ring-primary-main-blue focus:outline-none',
+			fieldError ? 'border-red-600  ring-red-600' : ''
+		]}
 	>
 		{@render children()}
 	</select>

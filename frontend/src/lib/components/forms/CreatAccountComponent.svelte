@@ -9,6 +9,7 @@
 	import { getCountryDataList } from 'countries-list';
 	import type { FormProp } from '#lib/types/forms/form_prop.ts';
 	import { derived } from 'svelte/store';
+	import type { ValidationErrors } from '#lib/types/validations/validation_errors.ts';
 
 	interface Props {
 		form: FormProp | null;
@@ -24,23 +25,20 @@
 
 	// we will handle the incomming errors here
 	let errorTitle: string = $state('');
-	let allErrors: any[] = $state([]);
 
 	$effect(() => {
 		if (form?.problem) {
 			errorTitle = form?.problem?.title;
 		}
 
-		if (form?.problem?.errors) {
-			allErrors = Object.entries(form?.problem?.errors);
+		if (form?.problem?.value) {
+			errorTitle = 'Correct the errors first';
 		}
 	});
 
-	const fieldError = $derived((field: string) => {
-		return allErrors.find((e) => field === e[0]);
-	});
-
-	$inspect(fieldError('FirstName'));
+	const fieldError = (field: string): string => {
+		return form?.problem?.errors?.[field]?.[0] ?? '';
+	};
 </script>
 
 <div class="space-y-10">
@@ -102,7 +100,7 @@
 							type="text"
 							placeholder="Doe"
 							value=""
-							fieldError=""
+							fieldError={fieldError('LastName')}
 							name="lastName"
 							label="Last name"
 						/>
@@ -113,7 +111,7 @@
 							type="email"
 							placeholder="user@example.com"
 							value=""
-							fieldError=""
+							fieldError={fieldError('Email')}
 							name="email"
 							label="Email"
 						/>
@@ -122,7 +120,7 @@
 							type="text"
 							placeholder=""
 							value=""
-							fieldError=""
+							fieldError={fieldError('PhoneNumber')}
 							name="phoneNumber"
 							label="Phone number"
 						/>
@@ -133,7 +131,7 @@
 							type="text"
 							placeholder=""
 							value=""
-							fieldError=""
+							fieldError={fieldError('OrganisationName')}
 							name="organisationName"
 							label="Organisation name"
 						/>
@@ -142,7 +140,7 @@
 							type="text"
 							placeholder=""
 							value=""
-							fieldError=""
+							fieldError={fieldError('OrganisationType')}
 							name="organisationType"
 							label="Organisation type"
 						/>
@@ -153,7 +151,7 @@
 							type="text"
 							placeholder=""
 							value=""
-							fieldError=""
+							fieldError={fieldError('Industry')}
 							name="industry"
 							label="Industry"
 						/>
@@ -162,7 +160,7 @@
 							type="email"
 							placeholder=""
 							value=""
-							fieldError=""
+							fieldError={fieldError('EmailAddress')}
 							name="emailAddress"
 							label="Email address"
 						/>
@@ -173,12 +171,17 @@
 							type="text"
 							placeholder=""
 							value=""
-							fieldError=""
+							fieldError={fieldError('OrganisationPhoneNumber')}
 							name="organisationPhoneNumber"
 							label="Organisation phone"
 						/>
 
-						<SelectInputComponent name="country" placeholder="" fieldError="" label="Email address">
+						<SelectInputComponent
+							name="country"
+							placeholder=""
+							fieldError={fieldError('Country')}
+							label="Country"
+						>
 							<option value="">Select option</option>
 							{#each getCountryDataList() as country}
 								<option value={country.name}>{country.name}</option>
@@ -192,7 +195,7 @@
 							placeholder=""
 							name="address"
 							value=""
-							fieldError=""
+							fieldError={fieldError('Address')}
 							label="Address"
 						/>
 
@@ -200,7 +203,7 @@
 							type="password"
 							placeholder=""
 							value=""
-							fieldError=""
+							fieldError={fieldError('Password')}
 							name="password"
 							label="Password"
 						/>
