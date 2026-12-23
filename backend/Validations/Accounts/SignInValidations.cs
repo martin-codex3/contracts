@@ -1,3 +1,4 @@
+using System.Data;
 using backend.Dtos.Auth;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +10,7 @@ public class SignInValidations : AbstractValidator<LoginDto>
     public SignInValidations(ApplicationDbContext _dbContext)
     {
         // we will first check if the email provided exists
-        ClassLevelCascadeMode = CascadeMode.Stop;
+        RuleLevelCascadeMode = CascadeMode.Stop;
 
         RuleFor(x => x.Email)
             .NotEmpty()
@@ -25,5 +26,6 @@ public class SignInValidations : AbstractValidator<LoginDto>
                 }
             )
             .WithMessage("The provided email does not match our records!");
+        RuleFor(x => x.Password).NotEmpty().NotNull();
     }
 }

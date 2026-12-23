@@ -103,6 +103,7 @@ public static class ApplicationUserEndPoints
                 {
                     return Results.ValidationProblem(validationResult.ToDictionary());
                 }
+
                 var results = await userHandler.LoginUserAsync(
                     userManager,
                     login,
