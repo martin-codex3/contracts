@@ -6,6 +6,7 @@ using backend.Models.OrganisationMembers;
 using backend.Models.Organisations;
 using backend.Services;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 
@@ -83,7 +84,8 @@ public class ApplicationUserHandler
     public async Task<IResult> CreateApplicationUserAsync(
         ApplicationDbContext _dbContext,
         UserManager<ApplicationUser> userManager,
-        CreateaccountDto createaccount
+        CreateaccountDto createaccount,
+        [FromServices] TokenService tokenService
     )
     {
         IDbContextTransaction transaction = await _dbContext.Database.BeginTransactionAsync();
@@ -107,7 +109,15 @@ public class ApplicationUserHandler
         if (!result.Succeeded)
         {
             await transaction.RollbackAsync();
-            return TypedResults.BadRequest(result.Errors.Select(e => e.Description));
+
+            var errors = result
+                .Errors.GroupBy(error => error.Code.StartsWith("Password") ? "Password" : "Account")
+                .ToDictionary(
+                    group => group.Key,
+                    group => group.Select(error => error.Description).ToArray()
+                );
+
+            return Results.ValidationProblem(errors);
         }
 
         // we will get the role here
@@ -129,6 +139,7 @@ public class ApplicationUserHandler
             Country = createaccount.Country,
             Address = createaccount.Address,
             Industry = createaccount.Industry,
+            CreatedDate = DateTime.UtcNow,
         };
 
         await _dbContext.AddAsync(organisation);
@@ -146,7 +157,17 @@ public class ApplicationUserHandler
 
         await transaction.CommitAsync();
 
-        return Results.Ok();
+        // we will access the role here
+        IList<string> roles = await userManager.GetRolesAsync(applicationUser);
+
+        // we will generate the access token here
+        (string token, DateTime expiresAt) = tokenService.CreateToken(
+            applicationUser: applicationUser,
+            organisation: organisation,
+            roles: roles
+        );
+
+        return Results.Ok(new { token, expiresAt });
     }
 
     // this will login the user

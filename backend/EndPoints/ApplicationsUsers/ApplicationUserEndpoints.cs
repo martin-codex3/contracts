@@ -31,7 +31,8 @@ public static class ApplicationUserEndPoints
                 ApplicationDbContext _dbContext,
                 CreateaccountDto createaccount,
                 UserManager<ApplicationUser> userManager,
-                RoleManager<ApplicationRole> roleManager
+                RoleManager<ApplicationRole> roleManager,
+                [FromServices] TokenService tokenService
             ) =>
             {
                 ValidationResult validationResult = await validator.ValidateAsync(createaccount);
@@ -75,13 +76,14 @@ public static class ApplicationUserEndPoints
                 }
 
                 // we will create the account here
-                var newAccount = await userHandler.CreateApplicationUserAsync(
+                var results = await userHandler.CreateApplicationUserAsync(
                     _dbContext,
                     userManager,
-                    createaccount
+                    createaccount,
+                    tokenService
                 );
 
-                return Results.Ok(newAccount);
+                return Results.Ok(results);
             }
         );
 
