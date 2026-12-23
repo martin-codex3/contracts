@@ -50,10 +50,6 @@ builder.Services.AddCors(options =>
 });
 
 // for configuring the errors
-builder.Services.Configure<RouteHandlerOptions>(options =>
-{
-    options.ThrowOnBadRequest = true;
-});
 
 // we will register the jwtsettings
 var jwtSettings = builder.Configuration.GetSection("JwtSettings").Get<JwtSettings>()
@@ -97,7 +93,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors(AllowedOrigins);
-app.UseStatusCodePages();
 
 app.UseAuthentication();
 app.UseAuthorization();

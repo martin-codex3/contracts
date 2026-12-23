@@ -107,7 +107,7 @@ public class ApplicationUserHandler
         if (!result.Succeeded)
         {
             await transaction.RollbackAsync();
-            return Results.BadRequest(result.Errors);
+            return TypedResults.BadRequest(result.Errors.Select(e => e.Description));
         }
 
         // we will get the role here
