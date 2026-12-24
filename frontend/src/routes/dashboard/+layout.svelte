@@ -42,7 +42,80 @@
 		{
 			Icon: '',
 			title: 'Signatures',
-			to: '/dashboard/signature'
+			to: '/dashboard/signatures'
+		}
+	]);
+
+	const businessNetworkLinks: Props[] = $state([
+		{
+			Icon: '',
+			title: 'Organisation',
+			to: '/dashboard/organisation'
+		},
+		{
+			Icon: '',
+			title: 'Invitations',
+			to: '/dashboard/invitations'
+		}
+	]);
+
+	const organisationManagementLinks: Props[] = $state([
+		{
+			Icon: '',
+			title: 'Members',
+			to: '/dashboard/members'
+		},
+		{
+			Icon: '',
+			title: 'Departments',
+			to: '/dashboard/departments'
+		},
+		{
+			Icon: '',
+			title: 'Role & permissions',
+			to: '/dashboard/roles-permissions'
+		}
+	]);
+
+	const configurationLinks: Props[] = $state([
+		{
+			Icon: '',
+			title: 'Workflow templates',
+			to: '/dashboard/workflow-templates'
+		},
+		{
+			Icon: '',
+			title: 'Contract templates',
+			to: '/dashboard/contract-templates'
+		},
+		{
+			Icon: '',
+			title: 'Role & permissions',
+			to: '/dashboard/roles-permissions'
+		}
+	]);
+
+	const insightAndSettingsLinks: Props[] = $state([
+		{
+			Icon: '',
+			title: 'Reports',
+			to: '/dashboard/reports'
+		},
+		{
+			Icon: '',
+			title: 'Activity & audit logs',
+			to: '/dashboard/activitity'
+		},
+		{
+			Icon: '',
+			title: 'Notifications',
+			to: '/dashboard/notifications'
+		},
+
+		{
+			Icon: '',
+			title: 'Organisation settings',
+			to: '/dashboard/organisation-settings'
 		}
 	]);
 </script>
