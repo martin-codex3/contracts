@@ -120,6 +120,13 @@ public static class ApplicationUserEndPoints
             }
         );
 
+        group
+            .MapGet("/me", async () =>
+            {
+                return Results.Json("hello there mate");
+            })
+            .RequireAuthorization();
+
         return group;
     }
 }

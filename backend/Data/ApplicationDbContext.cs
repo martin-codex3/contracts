@@ -185,5 +185,13 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .HasMany(e => e.ApplicationUsers)
             .WithMany(e => e.Organisations)
             .UsingEntity<OrganisationMember>();
+
+        // configuring the unique constraints
+        modelBuilder
+            .Entity<Organisation>()
+            .HasIndex(c => new { c.EmailAddress, c.OrganisationName })
+            .IsUnique(true);
+
+        modelBuilder.Entity<ApplicationUser>().HasIndex(user => new { user.Email }).IsUnique(true);
     }
 }
