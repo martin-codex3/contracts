@@ -1,4 +1,4 @@
-import { fail, type Actions } from "@sveltejs/kit";
+import { fail, redirect, type Actions } from "@sveltejs/kit";
 import { BACKEND_API_ENDPOINT } from "$app/env/private";
 import type { CreateAccount } from "#lib/types/auth/create_acount.ts";
 import type { ValidationErrors } from "#lib/types/validations/validation_errors.ts";
@@ -89,6 +89,9 @@ export const actions: Actions = {
                 cookies.set("access_token", token_response.token,
                     { secure: true, httpOnly: true, sameSite: "lax" }
                 )
+
+                // we will redirect the page here
+                redirect(303, "/dashboard");
             }
 
         }
