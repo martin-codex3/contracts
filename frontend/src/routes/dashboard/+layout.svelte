@@ -1,119 +1,132 @@
 <script lang="ts">
+	import type { Component } from 'svelte';
 	import type { LayoutProps } from './$types';
+	import IconActivity from '@iconify-svelte/tabler/activity';
+	import IconBell from '@iconify-svelte/tabler/bell';
+	import IconBuilding from '@iconify-svelte/tabler/building';
+	import IconChecklist from '@iconify-svelte/tabler/checklist';
+	import IconFilePlus from '@iconify-svelte/tabler/file-plus';
+	import IconFiles from '@iconify-svelte/tabler/files';
+	import IconFileText from '@iconify-svelte/tabler/file-text';
+	import IconGitBranch from '@iconify-svelte/tabler/git-branch';
+	import IconLayoutDashboard from '@iconify-svelte/tabler/layout-dashboard';
+	import IconMailOpened from '@iconify-svelte/tabler/mail-opened';
+	import IconReportAnalytics from '@iconify-svelte/tabler/report-analytics';
+	import IconSettings from '@iconify-svelte/tabler/settings';
+	import IconShieldLock from '@iconify-svelte/tabler/shield-lock';
+	import IconSignature from '@iconify-svelte/tabler/signature';
+	import IconSitemap from '@iconify-svelte/tabler/sitemap';
+	import IconUserCheck from '@iconify-svelte/tabler/user-check';
+	import IconUsers from '@iconify-svelte/tabler/users';
 
 	const { children }: LayoutProps = $props();
 
-	interface Props {
+	interface NavLink {
 		Icon: any;
 		title: string;
 		to: string;
 	}
 
-	const workspaceLinks: Props[] = $state([
+	const workspaceLinks: NavLink[] = $state([
 		{
-			Icon: '',
+			Icon: IconLayoutDashboard,
 			title: 'Overview',
-			to: '/dashboard/overview'
+			to: '/dashboard'
 		},
 		{
-			Icon: '',
+			Icon: IconFiles,
 			title: 'All contracts',
 			to: '/dashboard/all-contracts'
 		},
-
 		{
-			Icon: '',
+			Icon: IconFilePlus,
 			title: 'Create contract',
 			to: '/dashboard/create-contract'
 		},
-
 		{
-			Icon: '',
+			Icon: IconChecklist,
 			title: 'My tasks',
-			to: '/dashboard/my-tast'
+			to: '/dashboard/my-tasks'
 		},
-
 		{
-			Icon: '',
-			title: 'Reviews $ approvals',
+			Icon: IconUserCheck,
+			title: 'Reviews & approvals',
 			to: '/dashboard/reviews-approvals'
 		},
-
 		{
-			Icon: '',
+			Icon: IconSignature,
 			title: 'Signatures',
 			to: '/dashboard/signatures'
 		}
 	]);
 
-	const businessNetworkLinks: Props[] = $state([
+	const businessNetworkLinks: NavLink[] = $state([
 		{
-			Icon: '',
+			Icon: IconBuilding,
 			title: 'Organisation',
 			to: '/dashboard/organisation'
 		},
 		{
-			Icon: '',
+			Icon: IconMailOpened,
 			title: 'Invitations',
 			to: '/dashboard/invitations'
 		}
 	]);
 
-	const organisationManagementLinks: Props[] = $state([
+	const organisationManagementLinks: NavLink[] = $state([
 		{
-			Icon: '',
+			Icon: IconUsers,
 			title: 'Members',
 			to: '/dashboard/members'
 		},
 		{
-			Icon: '',
+			Icon: IconSitemap,
 			title: 'Departments',
 			to: '/dashboard/departments'
 		},
 		{
-			Icon: '',
+			Icon: IconShieldLock,
 			title: 'Role & permissions',
 			to: '/dashboard/roles-permissions'
 		}
 	]);
 
-	const configurationLinks: Props[] = $state([
+	const configurationLinks: NavLink[] = $state([
 		{
-			Icon: '',
+			Icon: IconGitBranch,
 			title: 'Workflow templates',
 			to: '/dashboard/workflow-templates'
 		},
 		{
-			Icon: '',
+			Icon: IconFileText,
 			title: 'Contract templates',
 			to: '/dashboard/contract-templates'
 		},
 		{
-			Icon: '',
+			Icon: IconShieldLock,
 			title: 'Role & permissions',
 			to: '/dashboard/roles-permissions'
 		}
 	]);
 
-	const insightAndSettingsLinks: Props[] = $state([
+	const insightAndSettingsLinks: NavLink[] = $state([
 		{
-			Icon: '',
+			Icon: IconReportAnalytics,
 			title: 'Reports',
 			to: '/dashboard/reports'
 		},
 		{
-			Icon: '',
+			Icon: IconActivity,
 			title: 'Activity & audit logs',
-			to: '/dashboard/activitity'
+			to: '/dashboard/activity'
 		},
 		{
-			Icon: '',
+			Icon: IconBell,
 			title: 'Notifications',
 			to: '/dashboard/notifications'
 		},
-
 		{
-			Icon: '',
+			Icon: IconSettings,
 			title: 'Organisation settings',
 			to: '/dashboard/organisation-settings'
 		}
@@ -127,7 +140,7 @@
 <div class="main__page__wrapper">
 	<!-- for the main navigation -->
 	<nav
-		class="fixed top-0 right-0 left-0 flex h-[calc(100vh)] max-w-96 flex-col items-stretch justify-between bg-white px-5 py-4"
+		class="fixed top-0 right-0 left-0 flex h-[calc(100vh)] max-w-96 flex-col items-stretch justify-between overflow-hidden bg-white px-3 py-2"
 	>
 		<!-- for the top header -->
 		<div class="">
@@ -135,23 +148,136 @@
 		</div>
 
 		<!-- for the links -->
-		<div class="min-h-0">
-			<ul>
-				<li>
-					<a href="/"> <span>hey</span> </a>
-				</li>
-			</ul>
+		<div class="min-h-0 scrollbar-thin overflow-auto px-3 py-3">
+			<!-- for the workspace links -->
+			<div class="space-y-1">
+				<div>
+					<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">workspace</h1>
+				</div>
+
+				<div>
+					<ul class="space-y-1">
+						{#each workspaceLinks as link}
+							<a
+								href={link.to}
+								class="flex items-center gap-2 rounded-full px-2 py-2 text-lg font-medium hover:bg-primary-main-blue/20 hover:text-blue-950"
+							>
+								<link.Icon height="1.5em" class="shrink-0" />
+								<span>{link.title}</span>
+							</a>
+						{/each}
+					</ul>
+				</div>
+			</div>
+
+			<!-- business network links -->
+			<div class="space-y-1">
+				<div>
+					<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">business links</h1>
+				</div>
+
+				<div>
+					<ul class="space-y-1">
+						{#each businessNetworkLinks as link}
+							<a
+								href={link.to}
+								class="flex items-center gap-2 rounded-full px-2 py-2 text-lg font-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
+							>
+								<link.Icon height="1.5em" class="shrink-0" />
+								<span>{link.title}</span>
+							</a>
+						{/each}
+					</ul>
+				</div>
+			</div>
+
+			<!-- for organisation -->
+			<div class="space-y-1">
+				<div>
+					<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">
+						organisation management
+					</h1>
+				</div>
+
+				<div>
+					<ul class="space-y-1">
+						{#each organisationManagementLinks as link}
+							<a
+								href={link.to}
+								class="flex items-center gap-2 rounded-full px-2 py-2 text-lg font-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
+							>
+								<link.Icon height="1.5em" class="shrink-0" />
+								<span>{link.title}</span>
+							</a>
+						{/each}
+					</ul>
+				</div>
+			</div>
+
+			<!-- configuration -->
+			<div class="space-y-1">
+				<div>
+					<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">configurations</h1>
+				</div>
+
+				<div>
+					<ul class="space-y-1">
+						{#each configurationLinks as link}
+							<a
+								href={link.to}
+								class="flex items-center gap-2 rounded-full px-2 py-2 text-lg font-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
+							>
+								<link.Icon height="1.5em" class="shrink-0" />
+								<span>{link.title}</span>
+							</a>
+						{/each}
+					</ul>
+				</div>
+			</div>
+
+			<!-- for insights and settings -->
+			<div class="space-y-1">
+				<div>
+					<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">
+						insights & settings
+					</h1>
+				</div>
+
+				<div>
+					<ul class="space-y-1">
+						{#each insightAndSettingsLinks as link}
+							<a
+								href={link.to}
+								class="flex items-center gap-2 rounded-full px-2 py-2 text-lg font-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
+							>
+								<link.Icon height="1.5em" class="shrink-0" />
+								<span>{link.title}</span>
+							</a>
+						{/each}
+					</ul>
+				</div>
+			</div>
 		</div>
 
 		<!-- for the account profile -->
-		<div>
-			<h1></h1>
+		<div class="px-3">
+			<div
+				class="flex w-full items-center justify-between gap-2 rounded-tl-4xl rounded-tr-4xl rounded-b-xl bg-primary-main-blue/30 p-2"
+			>
+				<div class="flex h-14 w-14 items-center justify-center rounded-full bg-primary-main-blue">
+					<h1>MS</h1>
+				</div>
+
+				<div>
+					<h2 class="font-semibold first-letter:capitalize">martin</h2>
+				</div>
+			</div>
 		</div>
 	</nav>
 
 	<!-- for the main content -->
 	<main class="">
-		<section>
+		<section class="ms-96">
 			{@render children()}
 		</section>
 	</main>
