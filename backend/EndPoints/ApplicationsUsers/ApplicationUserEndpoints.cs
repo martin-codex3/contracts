@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using backend.Dtos.Accounts;
 using backend.Dtos.Auth;
 using backend.Handlers.ApplicationUsers;
@@ -121,10 +122,13 @@ public static class ApplicationUserEndPoints
         );
 
         group
-            .MapGet("/me", async () =>
-            {
-                return Results.Json("hello there mate");
-            })
+            .MapGet(
+                "/me",
+                async (ApplicationDbContext _dbContext, ClaimsPrincipal claimsPrincipal) =>
+                {
+                    return TypedResults.Ok($"Hello there ${claimsPrincipal.Identity!.Name}");
+                }
+            )
             .RequireAuthorization();
 
         return group;

@@ -199,7 +199,7 @@ public class ApplicationUserHandler
 
         if (organisation is null)
         {
-            return Results.NotFound();
+            return TypedResults.NotFound();
         }
 
         (string token, DateTime expiresAt) = tokenService.CreateToken(
