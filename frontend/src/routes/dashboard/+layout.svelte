@@ -20,6 +20,7 @@
 	import IconCollapse from '@iconify-svelte/tabler/layout-sidebar-left-collapse';
 
 	import { page } from '$app/state';
+	import { toggleNavigation } from '../../shared.svelte';
 
 	const { children }: LayoutProps = $props();
 
@@ -133,6 +134,10 @@
 			to: '/dashboard/organisation-settings'
 		}
 	]);
+
+	const handleToggleNavigation = () => {
+		toggleNavigation.toggleNav = false;
+	};
 </script>
 
 <svelte:head>
@@ -141,160 +146,171 @@
 
 <div class="main__page__wrapper">
 	<!-- for the main navigation -->
-	<nav
-		class="fixed top-0 right-0 left-0 flex h-[calc(100vh)] max-w-96 flex-col items-stretch justify-between overflow-hidden bg-white px-2 py-2"
-	>
-		<!-- for the top header -->
-		<div class="flex items-center justify-between px-5 py-2">
-			<div>
-				<h1 class="text-xl capitalize">contracts</h1>
+	{#if toggleNavigation.toggleNav}
+		<nav
+			class="fixed top-0 right-0 left-0 flex h-[calc(100vh)] max-w-96 flex-col items-stretch justify-between overflow-hidden bg-white px-2 py-2"
+		>
+			<!-- for the top header -->
+			<div class="flex items-center justify-between px-5 py-2">
+				<div>
+					<h1 class="text-xl capitalize">contracts</h1>
+				</div>
+
+				<button
+					aria-label="close panel button"
+					title="Collapse Navigation"
+					onclick={handleToggleNavigation}
+					class="flex cursor-pointer items-center justify-center rounded-full bg-primary-light-gray p-2"
+				>
+					<IconCollapse height="1.3em" class="shrink-0" />
+				</button>
 			</div>
 
-			<button
-				aria-label="close panel button"
-				title="Collapse Navigation"
-				class="flex cursor-pointer items-center justify-center rounded-full bg-primary-light-gray p-2"
-			>
-				<IconCollapse height="1.3em" class="shrink-0" />
-			</button>
-		</div>
+			<!-- for the links -->
+			<div class="min-h-0 scrollbar-thin space-y-5 overflow-auto px-3 py-3">
+				<!-- for the workspace links -->
+				<div class="space-y-1">
+					<div>
+						<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">workspace</h1>
+					</div>
 
-		<!-- for the links -->
-		<div class="min-h-0 scrollbar-thin space-y-5 overflow-auto px-3 py-3">
-			<!-- for the workspace links -->
-			<div class="space-y-1">
-				<div>
-					<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">workspace</h1>
+					<div>
+						<ul class="space-y-1">
+							{#each workspaceLinks as link}
+								<a
+									href={link.to}
+									class={[
+										'flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium hover:bg-primary-main-blue/20 hover:text-blue-950',
+										page.url.pathname.startsWith(link.to)
+											? 'bg-primary-main-blue text-primary-light-gray'
+											: ''
+									]}
+								>
+									<link.Icon height="1.3em" class="shrink-0" />
+									<span>{link.title}</span>
+								</a>
+							{/each}
+						</ul>
+					</div>
 				</div>
 
-				<div>
-					<ul class="space-y-1">
-						{#each workspaceLinks as link}
-							<a
-								href={link.to}
-								class={[
-									'flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium hover:bg-primary-main-blue/20 hover:text-blue-950',
-									page.url.pathname.startsWith(link.to)
-										? 'bg-primary-main-blue text-primary-light-gray'
-										: ''
-								]}
-							>
-								<link.Icon height="1.3em" class="shrink-0" />
-								<span>{link.title}</span>
-							</a>
-						{/each}
-					</ul>
-				</div>
-			</div>
+				<!-- business network links -->
+				<div class="space-y-1">
+					<div>
+						<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">business links</h1>
+					</div>
 
-			<!-- business network links -->
-			<div class="space-y-1">
-				<div>
-					<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">business links</h1>
+					<div>
+						<ul class="space-y-1">
+							{#each businessNetworkLinks as link}
+								<a
+									href={link.to}
+									class="flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
+								>
+									<link.Icon height="1.3em" class="shrink-0" />
+									<span>{link.title}</span>
+								</a>
+							{/each}
+						</ul>
+					</div>
 				</div>
 
-				<div>
-					<ul class="space-y-1">
-						{#each businessNetworkLinks as link}
-							<a
-								href={link.to}
-								class="flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
-							>
-								<link.Icon height="1.3em" class="shrink-0" />
-								<span>{link.title}</span>
-							</a>
-						{/each}
-					</ul>
-				</div>
-			</div>
+				<!-- for organisation -->
+				<div class="space-y-1">
+					<div>
+						<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">
+							organisation management
+						</h1>
+					</div>
 
-			<!-- for organisation -->
-			<div class="space-y-1">
-				<div>
-					<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">
-						organisation management
-					</h1>
-				</div>
-
-				<div>
-					<ul class="space-y-1">
-						{#each organisationManagementLinks as link}
-							<a
-								href={link.to}
-								class="flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
-							>
-								<link.Icon height="1.3em" class="shrink-0" />
-								<span>{link.title}</span>
-							</a>
-						{/each}
-					</ul>
-				</div>
-			</div>
-
-			<!-- configuration -->
-			<div class="space-y-1">
-				<div>
-					<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">configurations</h1>
+					<div>
+						<ul class="space-y-1">
+							{#each organisationManagementLinks as link}
+								<a
+									href={link.to}
+									class="flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
+								>
+									<link.Icon height="1.3em" class="shrink-0" />
+									<span>{link.title}</span>
+								</a>
+							{/each}
+						</ul>
+					</div>
 				</div>
 
-				<div>
-					<ul class="space-y-1">
-						{#each configurationLinks as link}
-							<a
-								href={link.to}
-								class="flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
-							>
-								<link.Icon height="1.3em" class="shrink-0" />
-								<span>{link.title}</span>
-							</a>
-						{/each}
-					</ul>
-				</div>
-			</div>
+				<!-- configuration -->
+				<div class="space-y-1">
+					<div>
+						<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">configurations</h1>
+					</div>
 
-			<!-- for insights and settings -->
-			<div class="space-y-1">
-				<div>
-					<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">
-						insights & settings
-					</h1>
+					<div>
+						<ul class="space-y-1">
+							{#each configurationLinks as link}
+								<a
+									href={link.to}
+									class="flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
+								>
+									<link.Icon height="1.3em" class="shrink-0" />
+									<span>{link.title}</span>
+								</a>
+							{/each}
+						</ul>
+					</div>
 				</div>
 
-				<div>
-					<ul class="space-y-1">
-						{#each insightAndSettingsLinks as link}
-							<a
-								href={link.to}
-								class="flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
-							>
-								<link.Icon height="1.3em" class="shrink-0" />
-								<span>{link.title}</span>
-							</a>
-						{/each}
-					</ul>
+				<!-- for insights and settings -->
+				<div class="space-y-1">
+					<div>
+						<h1 class="ps-2 font-semibold text-gray-500 first-letter:capitalize">
+							insights & settings
+						</h1>
+					</div>
+
+					<div>
+						<ul class="space-y-1">
+							{#each insightAndSettingsLinks as link}
+								<a
+									href={link.to}
+									class="flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
+								>
+									<link.Icon height="1.3em" class="shrink-0" />
+									<span>{link.title}</span>
+								</a>
+							{/each}
+						</ul>
+					</div>
 				</div>
 			</div>
-		</div>
 
-		<!-- for the account profile -->
-		<div class="px-3">
-			<div
-				class="flex w-full items-center justify-between gap-2 rounded-tl-4xl rounded-tr-4xl rounded-b-xl bg-primary-main-blue/30 p-2"
-			>
-				<div class="flex h-14 w-14 items-center justify-center rounded-full bg-primary-main-blue">
-					<h1>MS</h1>
-				</div>
+			<!-- for the account profile -->
+			<div class="px-3">
+				<div
+					class="flex w-full items-center justify-between gap-2 rounded-tl-4xl rounded-tr-4xl rounded-b-xl bg-primary-main-blue/30 p-2"
+				>
+					<div class="flex h-14 w-14 items-center justify-center rounded-full bg-primary-main-blue">
+						<h1>MS</h1>
+					</div>
 
-				<div>
-					<h2 class="font-semibold first-letter:capitalize">martin</h2>
+					<div>
+						<h2 class="font-semibold first-letter:capitalize">martin</h2>
+					</div>
 				</div>
 			</div>
-		</div>
-	</nav>
+		</nav>
+	{:else}
+		<nav
+			class="fixed top-0 right-0 left-0 flex h-[calc(100vh)] max-w-20 flex-col items-stretch justify-between overflow-hidden bg-white px-2 py-2"
+		>
+			<div class="bg-primary-main-blue">
+				<h1>hey</h1>
+			</div>
+		</nav>
+	{/if}
 
 	<!-- for the main content -->
 	<main class="">
-		<section class="ms-96 px-3">
+		<section class={[!toggleNavigation.toggleNav ? 'ms-20 px-3' : 'ms-96 px-3']}>
 			{@render children()}
 		</section>
 	</main>
