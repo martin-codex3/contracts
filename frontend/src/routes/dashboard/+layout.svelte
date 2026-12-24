@@ -18,6 +18,7 @@
 	import IconUserCheck from '@iconify-svelte/tabler/user-check';
 	import IconUsers from '@iconify-svelte/tabler/users';
 	import IconCollapse from '@iconify-svelte/tabler/layout-sidebar-left-collapse';
+	import IconOpen from '@iconify-svelte/tabler/layout-sidebar-right-collapse';
 
 	import { page } from '$app/state';
 	import { toggleNavigation } from '../../shared.svelte';
@@ -132,6 +133,29 @@
 			Icon: IconSettings,
 			title: 'Organisation settings',
 			to: '/dashboard/organisation-settings'
+		}
+	]);
+
+	const collapsedLinks: NavLink = $state([
+		{
+			Icon: IconLayoutDashboard,
+			title: 'Overview',
+			to: '/dashboard'
+		},
+		{
+			Icon: IconFiles,
+			title: 'All contracts',
+			to: '/dashboard/all-contracts'
+		},
+		{
+			Icon: IconFilePlus,
+			title: 'Create contract',
+			to: '/dashboard/create-contract'
+		},
+		{
+			Icon: IconChecklist,
+			title: 'My tasks',
+			to: '/dashboard/my-tasks'
 		}
 	]);
 
@@ -300,10 +324,26 @@
 		</nav>
 	{:else}
 		<nav
-			class="fixed top-0 right-0 left-0 flex h-[calc(100vh)] max-w-20 flex-col items-stretch justify-between overflow-hidden bg-white px-2 py-2"
+			class="fixed top-0 right-0 left-0 flex h-[calc(100vh)] max-w-20 flex-col items-center justify-between overflow-hidden bg-white px-2 py-5"
 		>
-			<div class="bg-primary-main-blue">
+			<div class="">
+				<button
+					aria-label="close panel button"
+					title="Collapse Navigation"
+					onclick={handleToggleNavigation}
+					class="flex cursor-pointer items-center justify-center rounded-full bg-gray-200 p-2"
+				>
+					<IconOpen height="1.3em" class="shrink-0" />
+				</button>
+			</div>
+
+			<div class="min-h-0">
 				<h1>hey</h1>
+			</div>
+
+			<!-- for the profile here -->
+			<div>
+				<h1>profile</h1>
 			</div>
 		</nav>
 	{/if}
