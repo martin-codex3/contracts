@@ -1,5 +1,4 @@
 <script lang="ts">
-	import type { Component } from 'svelte';
 	import type { LayoutProps } from './$types';
 	import IconActivity from '@iconify-svelte/tabler/activity';
 	import IconBell from '@iconify-svelte/tabler/bell';
@@ -18,6 +17,9 @@
 	import IconSitemap from '@iconify-svelte/tabler/sitemap';
 	import IconUserCheck from '@iconify-svelte/tabler/user-check';
 	import IconUsers from '@iconify-svelte/tabler/users';
+	import IconCollapse from '@iconify-svelte/tabler/layout-sidebar-left-collapse';
+
+	import { page } from '$app/state';
 
 	const { children }: LayoutProps = $props();
 
@@ -140,15 +142,25 @@
 <div class="main__page__wrapper">
 	<!-- for the main navigation -->
 	<nav
-		class="fixed top-0 right-0 left-0 flex h-[calc(100vh)] max-w-96 flex-col items-stretch justify-between overflow-hidden bg-white px-3 py-2"
+		class="fixed top-0 right-0 left-0 flex h-[calc(100vh)] max-w-96 flex-col items-stretch justify-between overflow-hidden bg-white px-2 py-2"
 	>
 		<!-- for the top header -->
-		<div class="">
-			<h1>site logo</h1>
+		<div class="flex items-center justify-between px-5 py-2">
+			<div>
+				<h1 class="text-xl capitalize">contracts</h1>
+			</div>
+
+			<button
+				aria-label="close panel button"
+				title="Collapse Navigation"
+				class="flex cursor-pointer items-center justify-center rounded-full bg-primary-light-gray p-2"
+			>
+				<IconCollapse height="1.3em" class="shrink-0" />
+			</button>
 		</div>
 
 		<!-- for the links -->
-		<div class="min-h-0 scrollbar-thin overflow-auto px-3 py-3">
+		<div class="min-h-0 scrollbar-thin space-y-5 overflow-auto px-3 py-3">
 			<!-- for the workspace links -->
 			<div class="space-y-1">
 				<div>
@@ -160,9 +172,14 @@
 						{#each workspaceLinks as link}
 							<a
 								href={link.to}
-								class="flex items-center gap-2 rounded-full px-2 py-2 text-lg font-medium hover:bg-primary-main-blue/20 hover:text-blue-950"
+								class={[
+									'flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium hover:bg-primary-main-blue/20 hover:text-blue-950',
+									page.url.pathname.startsWith(link.to)
+										? 'bg-primary-main-blue text-primary-light-gray'
+										: ''
+								]}
 							>
-								<link.Icon height="1.5em" class="shrink-0" />
+								<link.Icon height="1.3em" class="shrink-0" />
 								<span>{link.title}</span>
 							</a>
 						{/each}
@@ -181,9 +198,9 @@
 						{#each businessNetworkLinks as link}
 							<a
 								href={link.to}
-								class="flex items-center gap-2 rounded-full px-2 py-2 text-lg font-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
+								class="flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
 							>
-								<link.Icon height="1.5em" class="shrink-0" />
+								<link.Icon height="1.3em" class="shrink-0" />
 								<span>{link.title}</span>
 							</a>
 						{/each}
@@ -204,9 +221,9 @@
 						{#each organisationManagementLinks as link}
 							<a
 								href={link.to}
-								class="flex items-center gap-2 rounded-full px-2 py-2 text-lg font-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
+								class="flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
 							>
-								<link.Icon height="1.5em" class="shrink-0" />
+								<link.Icon height="1.3em" class="shrink-0" />
 								<span>{link.title}</span>
 							</a>
 						{/each}
@@ -225,9 +242,9 @@
 						{#each configurationLinks as link}
 							<a
 								href={link.to}
-								class="flex items-center gap-2 rounded-full px-2 py-2 text-lg font-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
+								class="flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
 							>
-								<link.Icon height="1.5em" class="shrink-0" />
+								<link.Icon height="1.3em" class="shrink-0" />
 								<span>{link.title}</span>
 							</a>
 						{/each}
@@ -248,9 +265,9 @@
 						{#each insightAndSettingsLinks as link}
 							<a
 								href={link.to}
-								class="flex items-center gap-2 rounded-full px-2 py-2 text-lg font-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
+								class="flex items-center gap-2 rounded-full px-2 py-2 font-primary-main-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950"
 							>
-								<link.Icon height="1.5em" class="shrink-0" />
+								<link.Icon height="1.3em" class="shrink-0" />
 								<span>{link.title}</span>
 							</a>
 						{/each}
@@ -277,7 +294,7 @@
 
 	<!-- for the main content -->
 	<main class="">
-		<section class="ms-96">
+		<section class="ms-96 px-3">
 			{@render children()}
 		</section>
 	</main>
