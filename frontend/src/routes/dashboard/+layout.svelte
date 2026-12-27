@@ -20,6 +20,7 @@
 	import IconCollapse from '@iconify-svelte/tabler/layout-sidebar-left-collapse';
 	import IconOpen from '@iconify-svelte/tabler/layout-sidebar-right-collapse';
 	import IconOptions from '@iconify-svelte/tabler/caret-up-down';
+	import IconClose from '@iconify-svelte/tabler/x';
 
 	import { page } from '$app/state';
 	import { toggleNavigation } from '../../shared.svelte';
@@ -163,6 +164,16 @@
 
 	const handleToggleNavigation = () => {
 		toggleNavigation.toggleNav = !toggleNavigation.toggleNav;
+	};
+
+	let openOptionsModal: boolean = $state(false);
+
+	const handleOpenOptionsModal = () => {
+		openOptionsModal = true;
+	};
+
+	const handleCloseOptionsModal = () => {
+		openOptionsModal = false;
 	};
 </script>
 
@@ -338,6 +349,7 @@
 						<button
 							aria-label="more options"
 							title="More options"
+							onclick={handleOpenOptionsModal}
 							class="flex cursor-pointer items-center justify-center rounded-full bg-primary-main-blue p-3 text-white"
 						>
 							<IconOptions height="1.5em" class="shrink-0" />
@@ -386,6 +398,16 @@
 			</div>
 		</nav>
 	{/if}
+
+	<!-- the options modal here  -->
+	<div class="fixed inset-0 bg-black/30">
+		<div class="absolute bottom-20 left-5 h-96 w-sm rounded-4xl bg-white px-5 py-3">
+			<!-- for the header -->
+			<div>
+				<h1>modal header</h1>
+			</div>
+		</div>
+	</div>
 
 	<!-- for the main content -->
 	<main class="">
