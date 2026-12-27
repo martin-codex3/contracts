@@ -121,15 +121,17 @@ public static class ApplicationUserEndPoints
             }
         );
 
-        group
-            .MapGet(
-                "/me",
-                async (ApplicationDbContext _dbContext, ClaimsPrincipal claimsPrincipal) =>
-                {
-                    return TypedResults.Ok($"Hello there ${claimsPrincipal.Identity!.Name}");
-                }
-            )
-            .RequireAuthorization();
+        group.MapGet(
+            "/me",
+            async (ApplicationDbContext _dbContext, ClaimsPrincipal claimsPrincipal) =>
+            {
+                var userId = claimsPrincipal.FindFirstValue("sub");
+
+                Console.WriteLine(userId);
+
+                return TypedResults.Ok(userId);
+            }
+        );
 
         return group;
     }
