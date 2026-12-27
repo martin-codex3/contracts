@@ -1,6 +1,8 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
+using backend.Dependencies;
 using backend.EndPoints.ApplicationsUsers;
+using backend.Interfaces;
 using backend.Models;
 using backend.Models.ApplicationRoles;
 using backend.Services;
@@ -57,6 +59,9 @@ builder.Services.AddOptions<JwtSettings>().Bind(builder.Configuration.GetSection
 // we will register all the fluent validations here
 builder.Services.AddValidatorsFromAssemblyContaining<CreateAccountValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<SignInValidations>();
+
+// for the user profile DI
+builder.Services.AddScoped<IUserProfile, UserProfileDependency>();
 
 // configuring jwt authentication
 builder

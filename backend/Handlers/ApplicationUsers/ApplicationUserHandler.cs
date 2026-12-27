@@ -210,4 +210,14 @@ public class ApplicationUserHandler
 
         return Results.Ok(new { token, expiresAt });
     }
+
+    // for the user profile data
+    public async Task<IResult> UserProfileHandler(
+        ApplicationDbContext _dbContext,
+        CancellationToken cancellationToken
+    )
+    {
+        Console.WriteLine("Hey mate");
+        return TypedResults.Ok("Hey mate");
+    }
 }

@@ -121,17 +121,27 @@ public static class ApplicationUserEndPoints
             }
         );
 
-        group.MapGet(
-            "/me",
-            async (ApplicationDbContext _dbContext, ClaimsPrincipal claimsPrincipal) =>
-            {
-                var userId = claimsPrincipal.FindFirstValue("sub");
+        group
+            .MapGet(
+                "/me",
+                async (
+                    ApplicationDbContext _dbContext,
+                    ClaimsPrincipal claimsPrincipal,
+                    CancellationToken cancellationToken
+                ) =>
+                {
+                    var userId = claimsPrincipal.FindFirstValue("sub");
+                    var email = claimsPrincipal.FindFirstValue(ClaimTypes.Name);
 
-                Console.WriteLine(userId);
+                    var results = await userHandler.UserProfileHandler(
+                        _dbContext: _dbContext,
+                        cancellationToken: cancellationToken
+                    );
 
-                return TypedResults.Ok(userId);
-            }
-        );
+                    return TypedResults.Ok(new { results = results });
+                }
+            )
+            .RequireAuthorization();
 
         return group;
     }

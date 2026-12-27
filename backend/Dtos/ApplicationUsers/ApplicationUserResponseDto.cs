@@ -1,6 +1,6 @@
 namespace backend.Dtos.ApplicationUsers;
 
-public record class ApplicationUserResponse(
+public record class ApplicationUserResponseDto(
     string FirstName,
     string LastName,
     string Email,
@@ -11,6 +11,5 @@ public record class ApplicationUserResponse(
     string EmailAddress,
     string OrganisationPhoneNumber,
     string Country,
-    string Address,
-    string Password
+    string Address
 );
