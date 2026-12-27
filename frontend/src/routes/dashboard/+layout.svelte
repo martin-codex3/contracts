@@ -25,7 +25,7 @@
 
 	import { page } from '$app/state';
 	import { toggleNavigation } from '../../shared.svelte';
-	import { fly, slide } from 'svelte/transition';
+	import { fade, fly, slide } from 'svelte/transition';
 
 	const { children, data }: LayoutProps = $props();
 
@@ -401,62 +401,73 @@
 	{/if}
 
 	<!-- the options modal here  -->
-	<div class="fixed inset-0 bg-black/30 backdrop-blur-xs">
-		<div class="absolute bottom-20 left-5 h-96 w-sm space-y-5 rounded-4xl bg-white px-5 py-3">
-			<!-- for the header -->
-			<div class="flex items-center justify-end">
-				<button
-					aria-label="close button"
-					title="Close Modal"
-					class="flex cursor-pointer items-center justify-center rounded-full bg-primary-main-blue/20 p-2 text-blue-950"
-				>
-					<IconClose height="1.3em" class="shrink-0" />
-				</button>
-			</div>
+	{#if openOptionsModal}
+		<div
+			in:fade={{ duration: 300 }}
+			out:fade={{ duration: 300 }}
+			class="fixed inset-0 z-50 bg-black/30 backdrop-blur-xs"
+		>
+			<div
+				in:fly={{ y: 20, duration: 300 }}
+				out:fly={{ y: 20, duration: 300 }}
+				class="absolute bottom-20 left-5 flex h-96 w-sm flex-col justify-between rounded-4xl bg-white px-5 py-3"
+			>
+				<!-- for the header -->
+				<div class="flex items-center justify-end">
+					<button
+						aria-label="close button"
+						title="Close Modal"
+						onclick={handleCloseOptionsModal}
+						class="flex cursor-pointer items-center justify-center rounded-full bg-primary-main-blue/20 p-2 text-blue-950"
+					>
+						<IconClose height="1.3em" class="shrink-0" />
+					</button>
+				</div>
 
-			<div class="space-y-1">
-				<div
-					class="rounded-lr-lg space-y-3 rounded-tl-4xl rounded-tr-4xl rounded-br-xl rounded-bl-xl bg-gray-200 px-2 py-3"
-				>
-					<div class="flex items-center gap-2">
-						<div class="h-14 w-14 rounded-full bg-primary-main-blue"></div>
+				<div class="space-y-1">
+					<div
+						class="rounded-lr-lg space-y-3 rounded-tl-4xl rounded-tr-4xl rounded-br-xl rounded-bl-xl bg-gray-200 px-2 py-3"
+					>
+						<div class="flex items-center gap-2">
+							<div class="h-14 w-14 rounded-full bg-primary-main-blue"></div>
+
+							<div>
+								<h1 class="font-primary-main-medium">{data.user.firstName} {data.user.lastName}</h1>
+								<p class="text-sm">{data.user.email}</p>
+							</div>
+						</div>
 
 						<div>
-							<h1 class="font-primary-main-medium">{data.user.firstName} {data.user.lastName}</h1>
-							<p class="text-sm">{data.user.email}</p>
+							<button
+								aria-label="account button"
+								class="flex w-full cursor-pointer items-center justify-center rounded-full bg-primary-main-blue py-2 text-white"
+							>
+								<span class="font-primary-main-medium">Manage your account</span>
+							</button>
 						</div>
 					</div>
 
-					<div>
-						<button
-							aria-label="account button"
-							class="flex w-full cursor-pointer items-center justify-center rounded-full bg-primary-main-blue py-2 text-white"
-						>
-							<span class="font-primary-main-medium">Manage your account</span>
-						</button>
-					</div>
+					<button
+						aria-label="manage organisation"
+						title="manage business"
+						class="flex w-full cursor-pointer items-center gap-2 rounded-xl bg-gray-200 px-3 py-5 font-primary-main-medium"
+					>
+						<IconBuilding height="1.5em" class="shrink-0" />
+						<span>Manage your business</span>
+					</button>
+
+					<button
+						aria-label="manage organisation"
+						title="manage business"
+						class="flex w-full cursor-pointer items-center gap-2 rounded-xl rounded-b-4xl bg-gray-200 px-3 py-5 font-primary-main-medium"
+					>
+						<IconLogout height="1.5em" class="shrink-0" />
+						<span>Sign out from your account</span>
+					</button>
 				</div>
-
-				<button
-					aria-label="manage organisation"
-					title="manage business"
-					class="flex w-full cursor-pointer items-center gap-2 rounded-xl bg-gray-200 px-3 py-5 font-primary-main-medium"
-				>
-					<IconBuilding height="1.5em" class="shrink-0" />
-					<span>Manage your business</span>
-				</button>
-
-				<button
-					aria-label="manage organisation"
-					title="manage business"
-					class="flex w-full cursor-pointer items-center gap-2 rounded-xl bg-gray-200 px-3 py-5 font-primary-main-medium"
-				>
-					<IconBuilding height="1.5em" class="shrink-0" />
-					<span>Manage your business</span>
-				</button>
 			</div>
 		</div>
-	</div>
+	{/if}
 
 	<!-- for the main content -->
 	<main class="">
