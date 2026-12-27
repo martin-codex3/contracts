@@ -11,14 +11,14 @@ public static class ApplicationUserMapping
     )
     {
         return new(
-            FirstName: applicationUser.FirstName ?? "not set",
-            LastName: applicationUser.LastName ?? "not set",
-            Email: applicationUser.Email ?? "not set",
-            PhoneNumber: applicationUser.PhoneNumber ?? "not set",
-            JobTitle: applicationUser.JobTitle ?? "not set",
-            ProfileDescription: applicationUser.ProfileDescription ?? "not set",
-            ProfileImageName: applicationUser.ProfileImageName ?? "not set",
-            ProfileImagePath: applicationUser.ProfileImagePath ?? "not set"
+            FirstName: applicationUser.FirstName ?? "",
+            LastName: applicationUser.LastName ?? "",
+            Email: applicationUser.Email ?? "",
+            PhoneNumber: applicationUser.PhoneNumber ?? "",
+            JobTitle: applicationUser.JobTitle ?? "",
+            ProfileDescription: applicationUser.ProfileDescription ?? "",
+            ProfileImageName: applicationUser.ProfileImageName ?? "",
+            ProfileImagePath: applicationUser.ProfileImagePath ?? ""
         );
     }
 }

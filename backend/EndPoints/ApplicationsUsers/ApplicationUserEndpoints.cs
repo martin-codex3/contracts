@@ -2,6 +2,7 @@ using System.Security.Claims;
 using backend.Dtos.Accounts;
 using backend.Dtos.Auth;
 using backend.Handlers.ApplicationUsers;
+using backend.Mappings.ApplicationUsers;
 using backend.Models;
 using backend.Models.ApplicationRoles;
 using backend.Services;
@@ -10,6 +11,7 @@ using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace backend.EndPoints.ApplicationsUsers;
 
@@ -129,9 +131,20 @@ public static class ApplicationUserEndPoints
                     CancellationToken cancellationToken
                 ) =>
                 {
-                    var userId = claimsPrincipal.FindFirstValue("sub");
+                    string? userId = claimsPrincipal.FindFirstValue("sub");
 
-                    return TypedResults.Ok();
+                    if (userId == null)
+                    {
+                        return TypedResults.Unauthorized();
+                    }
+
+                    var profile = await _dbContext
+                        .ApplicationUsers.AsNoTracking()
+                        .Where(x => x.Id == userId)
+                        .Select(x => x.ToUserResponseMapping())
+                        .SingleOrDefaultAsync(cancellationToken);
+
+                    return Results.Ok(profile);
                 }
             )
             .RequireAuthorization();
