@@ -60,9 +60,6 @@ builder.Services.AddOptions<JwtSettings>().Bind(builder.Configuration.GetSection
 builder.Services.AddValidatorsFromAssemblyContaining<CreateAccountValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<SignInValidations>();
 
-// for the user profile DI
-builder.Services.AddScoped<IUserProfile, UserProfileDependency>();
-
 // configuring jwt authentication
 builder
     .Services.AddAuthentication(options =>

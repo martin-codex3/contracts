@@ -10,7 +10,6 @@ using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Storage;
 
 namespace backend.EndPoints.ApplicationsUsers;
 
@@ -131,14 +130,8 @@ public static class ApplicationUserEndPoints
                 ) =>
                 {
                     var userId = claimsPrincipal.FindFirstValue("sub");
-                    var email = claimsPrincipal.FindFirstValue(ClaimTypes.Name);
 
-                    var results = await userHandler.UserProfileHandler(
-                        _dbContext: _dbContext,
-                        cancellationToken: cancellationToken
-                    );
-
-                    return TypedResults.Ok(new { results = results });
+                    return TypedResults.Ok();
                 }
             )
             .RequireAuthorization();
