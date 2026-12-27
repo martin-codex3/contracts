@@ -21,6 +21,7 @@
 	import IconOpen from '@iconify-svelte/tabler/layout-sidebar-right-collapse';
 	import IconOptions from '@iconify-svelte/tabler/caret-up-down';
 	import IconClose from '@iconify-svelte/tabler/x';
+	import IconLogout from '@iconify-svelte/tabler/logout';
 
 	import { page } from '$app/state';
 	import { toggleNavigation } from '../../shared.svelte';
@@ -401,7 +402,7 @@
 
 	<!-- the options modal here  -->
 	<div class="fixed inset-0 bg-black/30 backdrop-blur-xs">
-		<div class="absolute bottom-20 left-5 h-96 w-sm rounded-4xl bg-white px-5 py-3">
+		<div class="absolute bottom-20 left-5 h-96 w-sm space-y-5 rounded-4xl bg-white px-5 py-3">
 			<!-- for the header -->
 			<div class="flex items-center justify-end">
 				<button
@@ -413,28 +414,46 @@
 				</button>
 			</div>
 
-			<div
-				class="rounded-lr-lg rounded-tl-4xl rounded-tr-4xl rounded-br-xl rounded-bl-xl bg-primary-light-gray px-2 py-3"
-			>
-				<div class="flex items-center gap-2">
-					<div class="h-14 w-14 rounded-full bg-primary-main-blue"></div>
+			<div class="space-y-1">
+				<div
+					class="rounded-lr-lg space-y-3 rounded-tl-4xl rounded-tr-4xl rounded-br-xl rounded-bl-xl bg-gray-200 px-2 py-3"
+				>
+					<div class="flex items-center gap-2">
+						<div class="h-14 w-14 rounded-full bg-primary-main-blue"></div>
+
+						<div>
+							<h1 class="font-primary-main-medium">{data.user.firstName} {data.user.lastName}</h1>
+							<p class="text-sm">{data.user.email}</p>
+						</div>
+					</div>
 
 					<div>
-						<h1 class="font-primary-main-medium">{data.user.firstName} {data.user.lastName}</h1>
-						<p class="text-sm">{data.user.email}</p>
+						<button
+							aria-label="account button"
+							class="flex w-full cursor-pointer items-center justify-center rounded-full bg-primary-main-blue py-2 text-white"
+						>
+							<span class="font-primary-main-medium">Manage your account</span>
+						</button>
 					</div>
 				</div>
 
-				<div>
-					<button aria-label="account button"></button>
-				</div>
-			</div>
+				<button
+					aria-label="manage organisation"
+					title="manage business"
+					class="flex w-full cursor-pointer items-center gap-2 rounded-xl bg-gray-200 px-3 py-5 font-primary-main-medium"
+				>
+					<IconBuilding height="1.5em" class="shrink-0" />
+					<span>Manage your business</span>
+				</button>
 
-			<div class="rounded-lr-lg flex items-center gap-2 rounded-xl bg-primary-light-gray px-2 py-3">
-				<div>
-					<h1 class="font-primary-main-medium">manage</h1>
-					<p class=""></p>
-				</div>
+				<button
+					aria-label="manage organisation"
+					title="manage business"
+					class="flex w-full cursor-pointer items-center gap-2 rounded-xl bg-gray-200 px-3 py-5 font-primary-main-medium"
+				>
+					<IconBuilding height="1.5em" class="shrink-0" />
+					<span>Manage your business</span>
+				</button>
 			</div>
 		</div>
 	</div>
