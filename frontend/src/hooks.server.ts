@@ -1,15 +1,33 @@
 import type { Handle } from "@sveltejs/kit/hooks";
 import { BACKEND_API_ENDPOINT } from "$app/env/private";
+import { redirect } from "@sveltejs/kit";
+import { error } from "node:console";
 
 export const handle: Handle = async ({ event, resolve }) => {
 
     event.locals.access_token = event.cookies.get("access_token") ?? null;
     event.locals.application_user = null;
 
-    if (event.locals.access_token) {
-        console.log("We are hitting here")
+    const access_token = event.locals.access_token;
+
+    if (access_token) {
+
+        const response = await fetch(`${BACKEND_API_ENDPOINT}/api/accounts/me`, {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${access_token}`
+            }
+        });
+
+        if (!response.ok) {
+            error(response.status, "Failed to fetch the data")
+        }
+
+        // we will return the response here 
+        const data = await response.json();
+        console.log(data);
     } else {
-        console.log("user not logged in")
+        redirect(307, "/")
     }
 
     const response = await resolve(event);

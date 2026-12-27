@@ -8,7 +8,7 @@
 	import IconFiles from '@iconify-svelte/tabler/files';
 	import IconFileText from '@iconify-svelte/tabler/file-text';
 	import IconGitBranch from '@iconify-svelte/tabler/git-branch';
-	import IconLayoutDashboard from '@iconify-svelte/tabler/layout-dashboard';
+	import IconLayoutDashboard from '@iconify-svelte/tabler/dashboard';
 	import IconMailOpened from '@iconify-svelte/tabler/mail-opened';
 	import IconReportAnalytics from '@iconify-svelte/tabler/report-analytics';
 	import IconSettings from '@iconify-svelte/tabler/settings';
@@ -22,6 +22,7 @@
 
 	import { page } from '$app/state';
 	import { toggleNavigation } from '../../shared.svelte';
+	import { fly, slide } from 'svelte/transition';
 
 	const { children }: LayoutProps = $props();
 
@@ -136,7 +137,7 @@
 		}
 	]);
 
-	const collapsedLinks: NavLink = $state([
+	const collapsedLinks: NavLink[] = $state([
 		{
 			Icon: IconLayoutDashboard,
 			title: 'Overview',
@@ -160,7 +161,7 @@
 	]);
 
 	const handleToggleNavigation = () => {
-		toggleNavigation.toggleNav = false;
+		toggleNavigation.toggleNav = !toggleNavigation.toggleNav;
 	};
 </script>
 
@@ -172,6 +173,7 @@
 	<!-- for the main navigation -->
 	{#if toggleNavigation.toggleNav}
 		<nav
+			transition:slide={{ axis: 'x', duration: 300 }}
 			class="fixed top-0 right-0 left-0 flex h-[calc(100vh)] max-w-96 flex-col items-stretch justify-between overflow-hidden bg-white px-2 py-2"
 		>
 			<!-- for the top header -->
@@ -324,7 +326,7 @@
 		</nav>
 	{:else}
 		<nav
-			class="fixed top-0 right-0 left-0 flex h-[calc(100vh)] max-w-20 flex-col items-center justify-between overflow-hidden bg-white px-2 py-5"
+			class="fixed top-0 right-0 left-0 flex h-[calc(100vh)] max-w-28 flex-col items-center justify-between overflow-hidden bg-white px-2 py-5"
 		>
 			<div class="">
 				<button
@@ -338,7 +340,22 @@
 			</div>
 
 			<div class="min-h-0">
-				<h1>hey</h1>
+				<ul class="space-y-3">
+					{#each collapsedLinks as link}
+						<a
+							href={link.to}
+							title={link.title}
+							class={[
+								'flex items-center justify-center rounded-full bg-primary-light-gray p-3 font-primary-main-medium transition duration-200 hover:bg-primary-main-blue/20 hover:text-blue-950',
+								page.url.pathname.startsWith(link.to)
+									? 'bg-primary-main-blue text-primary-light-gray'
+									: ''
+							]}
+						>
+							<link.Icon height="1.5em" class="shrink-0" />
+						</a>
+					{/each}
+				</ul>
 			</div>
 
 			<!-- for the profile here -->
@@ -350,7 +367,7 @@
 
 	<!-- for the main content -->
 	<main class="">
-		<section class={[!toggleNavigation.toggleNav ? 'ms-20 px-3' : 'ms-96 px-3']}>
+		<section class={[!toggleNavigation.toggleNav ? 'ms-28 px-3' : 'ms-96 px-3']}>
 			{@render children()}
 		</section>
 	</main>
