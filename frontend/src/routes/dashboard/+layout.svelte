@@ -19,12 +19,13 @@
 	import IconUsers from '@iconify-svelte/tabler/users';
 	import IconCollapse from '@iconify-svelte/tabler/layout-sidebar-left-collapse';
 	import IconOpen from '@iconify-svelte/tabler/layout-sidebar-right-collapse';
+	import IconOptions from '@iconify-svelte/tabler/caret-up-down';
 
 	import { page } from '$app/state';
 	import { toggleNavigation } from '../../shared.svelte';
 	import { fly, slide } from 'svelte/transition';
 
-	const { children }: LayoutProps = $props();
+	const { children, data }: LayoutProps = $props();
 
 	interface NavLink {
 		Icon: any;
@@ -314,12 +315,33 @@
 				<div
 					class="flex w-full items-center justify-between gap-2 rounded-tl-4xl rounded-tr-4xl rounded-b-xl bg-primary-main-blue/30 p-2"
 				>
-					<div class="flex h-14 w-14 items-center justify-center rounded-full bg-primary-main-blue">
-						<h1>MS</h1>
+					<div class="flex items-center gap-3">
+						<div
+							class="flex h-12 w-12 items-center justify-center rounded-full bg-primary-main-blue"
+						>
+							{#if data.user}
+								<h1 class="font-primary-main-medium text-lg text-white uppercase">
+									{data.user.firstName.slice(0, 1)}
+								</h1>
+							{/if}
+						</div>
+
+						<div>
+							<h2 class="font-primary-main-medium first-letter:uppercase">
+								{data.user.firstName}
+								{data.user.lastName}
+							</h2>
+						</div>
 					</div>
 
 					<div>
-						<h2 class="font-semibold first-letter:capitalize">martin</h2>
+						<button
+							aria-label="more options"
+							title="More options"
+							class="flex cursor-pointer items-center justify-center rounded-full bg-primary-main-blue p-3 text-white"
+						>
+							<IconOptions height="1.5em" class="shrink-0" />
+						</button>
 					</div>
 				</div>
 			</div>

@@ -2,6 +2,7 @@ import type { Handle } from "@sveltejs/kit/hooks";
 import { BACKEND_API_ENDPOINT } from "$app/env/private";
 import { redirect } from "@sveltejs/kit";
 import { error } from "node:console";
+import type { ApplicationUserResponse } from "#lib/types/users/application_user_response.ts";
 
 export const handle: Handle = async ({ event, resolve }) => {
 
@@ -24,8 +25,11 @@ export const handle: Handle = async ({ event, resolve }) => {
         }
 
         // we will return the response here 
-        const data = await response.json();
-        console.log(data);
+        const data: ApplicationUserResponse = await response.json();
+
+        event.locals.application_user = data;
+
+        console.log(event.locals.application_user);
     } else {
         redirect(307, "/")
     }
