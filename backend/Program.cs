@@ -1,8 +1,6 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
-using backend.Dependencies;
 using backend.EndPoints.ApplicationsUsers;
-using backend.Interfaces;
 using backend.Models;
 using backend.Models.ApplicationRoles;
 using backend.Services;

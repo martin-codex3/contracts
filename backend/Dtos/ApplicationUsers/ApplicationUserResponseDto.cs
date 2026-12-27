@@ -5,11 +5,8 @@ public record class ApplicationUserResponseDto(
     string LastName,
     string Email,
     string PhoneNumber,
-    string OrganisationName,
-    string OrganisationType,
-    string Industry,
-    string EmailAddress,
-    string OrganisationPhoneNumber,
-    string Country,
-    string Address
+    string JobTitle,
+    string ProfileImageName,
+    string ProfileImagePath,
+    string ProfileDescription
 );
