@@ -400,11 +400,41 @@
 	{/if}
 
 	<!-- the options modal here  -->
-	<div class="fixed inset-0 bg-black/30">
+	<div class="fixed inset-0 bg-black/30 backdrop-blur-xs">
 		<div class="absolute bottom-20 left-5 h-96 w-sm rounded-4xl bg-white px-5 py-3">
 			<!-- for the header -->
-			<div>
-				<h1>modal header</h1>
+			<div class="flex items-center justify-end">
+				<button
+					aria-label="close button"
+					title="Close Modal"
+					class="flex cursor-pointer items-center justify-center rounded-full bg-primary-main-blue/20 p-2 text-blue-950"
+				>
+					<IconClose height="1.3em" class="shrink-0" />
+				</button>
+			</div>
+
+			<div
+				class="rounded-lr-lg rounded-tl-4xl rounded-tr-4xl rounded-br-xl rounded-bl-xl bg-primary-light-gray px-2 py-3"
+			>
+				<div class="flex items-center gap-2">
+					<div class="h-14 w-14 rounded-full bg-primary-main-blue"></div>
+
+					<div>
+						<h1 class="font-primary-main-medium">{data.user.firstName} {data.user.lastName}</h1>
+						<p class="text-sm">{data.user.email}</p>
+					</div>
+				</div>
+
+				<div>
+					<button aria-label="account button"></button>
+				</div>
+			</div>
+
+			<div class="rounded-lr-lg flex items-center gap-2 rounded-xl bg-primary-light-gray px-2 py-3">
+				<div>
+					<h1 class="font-primary-main-medium">manage</h1>
+					<p class=""></p>
+				</div>
 			</div>
 		</div>
 	</div>
