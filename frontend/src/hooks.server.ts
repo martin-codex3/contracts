@@ -3,6 +3,7 @@ import { BACKEND_API_ENDPOINT } from "$app/env/private";
 import { redirect } from "@sveltejs/kit";
 import { error } from "node:console";
 import type { ApplicationUserResponse } from "#lib/types/users/application_user_response.ts";
+import { page } from "$app/state";
 
 export const handle: Handle = async ({ event, resolve }) => {
 
@@ -13,7 +14,9 @@ export const handle: Handle = async ({ event, resolve }) => {
     const PUBLIC_PATH = "/dashboard"
 
     if (!access_token) {
-        redirect(307, "/")
+        if (page.url.pathname.startsWith("/dashboard")) {
+            redirect(307, "/")
+        }
     }
 
     if (access_token) {

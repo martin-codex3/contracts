@@ -9,6 +9,7 @@
 	import IconPhone from '@iconify-svelte/tabler/phone';
 	import IconPhoto from '@iconify-svelte/tabler/photo';
 	import IconUser from '@iconify-svelte/tabler/user';
+	import UserProfileCard from '#lib/components/cards/UserProfileCard.svelte';
 
 	let { data }: PageProps = $props();
 
@@ -25,7 +26,7 @@
 			title: 'First name',
 			description: 'The first name for the user',
 			value: data.application_user.firstName ?? '',
-			Icon: ''
+			Icon: IconUser
 		},
 		{
 			title: 'Last name',
@@ -70,43 +71,76 @@
 			Icon: IconFileDescription
 		}
 	]);
+
+	let openModal: boolean = $state(false);
+
+	const handleOpenModal = () => {
+		openModal = true;
+	};
+
+	const handleCloseModal = () => {
+		openModal = false;
+	};
 </script>
 
-<div class="flex h-screen items-center justify-center px-5 lg:px-0">
+<svelte:head>
+	<title>Account Profile</title>
+</svelte:head>
+
+<div class="flex h-screen items-center justify-center overflow-hidden px-5 lg:px-0">
 	<div
 		in:fly={{ y: -50, duration: 200 }}
-		class="h-[calc(100vh-1rem)] w-full max-w-4xl overflow-auto rounded-2xl bg-primary-main-white px-10 py-5"
+		class="flex h-[calc(100vh-1rem)] w-full max-w-4xl flex-col rounded-2xl bg-primary-main-white px-5 py-3"
 	>
-		<!-- for the header -->
-		<div class="flex items-start gap-5">
-			<!-- for the image -->
-			<div class="h-32 w-32 rounded-full bg-primary-main-blue"></div>
-			<div class="space-y-3">
-				<div>
-					<h1 class="font-primary-main-medium text-xl capitalize">
-						{data.application_user.firstName}
-						{data.application_user.lastName}
-					</h1>
+		<div class="min-h-0 scrollbar-thin space-y-10 overflow-auto px-5">
+			<!-- for the header -->
+			<div class="flex items-start gap-5">
+				<!-- for the image -->
+				<div class="h-32 w-32 rounded-full bg-primary-main-blue"></div>
+				<div class="space-y-3">
+					<div>
+						<h1 class="font-primary-main-medium text-xl capitalize">
+							{data.application_user.firstName}
+							{data.application_user.lastName}
+						</h1>
 
-					<h2 class="text-lg">{data.application_user.email}</h2>
+						<h2 class="text-lg">{data.application_user.email}</h2>
 
-					<div class="flex items-center gap-2">
-						<div class="h-3 w-3 rounded-full bg-green-600"></div>
-						<div>
-							<p class="text-lg text-gray-500 first-letter:capitalize">active account</p>
+						<div class="flex items-center gap-2">
+							<div class="h-3 w-3 rounded-full bg-green-600"></div>
+							<div>
+								<p class="text-lg text-gray-500 first-letter:capitalize">active account</p>
+							</div>
 						</div>
 					</div>
-				</div>
 
-				<button
-					aria-label="upload photo button"
-					title="Upload Profile"
-					class="flex cursor-pointer items-center gap-3 rounded-full bg-primary-slight-green px-3 py-2 font-primary-main-medium text-primary-deep-green transition duration-200 first-letter:capitalize hover:bg-primary-light-green"
-				>
-					<IconPicture height="1.5em" class="shrink-0" />
-					<span>Upload profile image</span>
-				</button>
+					<button
+						aria-label="upload photo button"
+						title="Upload Profile"
+						class="flex cursor-pointer items-center gap-3 rounded-full bg-primary-slight-green px-3 py-2 font-primary-main-medium text-primary-deep-green transition duration-200 first-letter:capitalize hover:bg-primary-light-green"
+					>
+						<IconPicture height="1.5em" class="shrink-0" />
+						<span>Upload profile image</span>
+					</button>
+				</div>
+			</div>
+
+			<!-- for the main content -->
+			<div class="space-y-1">
+				{#each profileData as profile, index (profile)}
+					<UserProfileCard
+						title={profile.title}
+						description={profile.description}
+						value={profile.value}
+						Icon={profile.Icon}
+						length={profileData.length}
+						{index}
+						openModal={handleOpenModal}
+					/>
+				{/each}
 			</div>
 		</div>
 	</div>
 </div>
+
+<!-- for the update modal here -->
