@@ -2,10 +2,74 @@
 	import { fly } from 'svelte/transition';
 	import type { PageProps } from './$types';
 	import IconPicture from '@iconify-svelte/tabler/photo';
+	import IconBriefcase from '@iconify-svelte/tabler/briefcase';
+	import IconFileDescription from '@iconify-svelte/tabler/file-description';
+	import IconFolder from '@iconify-svelte/tabler/folder';
+	import IconMail from '@iconify-svelte/tabler/mail';
+	import IconPhone from '@iconify-svelte/tabler/phone';
+	import IconPhoto from '@iconify-svelte/tabler/photo';
+	import IconUser from '@iconify-svelte/tabler/user';
 
 	let { data }: PageProps = $props();
 
 	// for the profile details
+	interface Props {
+		title: string;
+		description: string;
+		value: string | undefined;
+		Icon: any;
+	}
+
+	const profileData: Props[] = $derived([
+		{
+			title: 'First name',
+			description: 'The first name for the user',
+			value: data.application_user.firstName ?? '',
+			Icon: ''
+		},
+		{
+			title: 'Last name',
+			description: 'The last name for the user',
+			value: data.application_user.lastName ?? '',
+			Icon: IconUser
+		},
+		{
+			title: 'Email',
+			description: 'The email address for the user',
+			value: data.application_user.email ?? '',
+			Icon: IconMail
+		},
+		{
+			title: 'Phone number',
+			description: 'The phone number for the user',
+			value: data.application_user.phoneNumber ?? '',
+			Icon: IconPhone
+		},
+		{
+			title: 'Job title',
+			description: 'The role or job title for the user',
+			value: data.application_user.jobTitle ?? '',
+			Icon: IconBriefcase
+		},
+		{
+			title: 'Profile image name',
+			description: 'The stored file name of the profile image',
+			value: data.application_user.profileImageName ?? '',
+			Icon: IconPhoto
+		},
+		{
+			title: 'Profile image path',
+			description: 'The storage path for the profile image',
+			value: data.application_user.profileImagePath ?? '',
+			Icon: IconFolder
+		},
+		{
+			title: 'Profile description',
+			description: 'A short bio or description for the user',
+			value: data.application_user.profileDescription ?? '',
+			Icon: IconFileDescription
+		}
+	]);
 </script>
 
 <div class="flex h-screen items-center justify-center px-5 lg:px-0">
