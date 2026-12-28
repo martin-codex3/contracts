@@ -10,6 +10,7 @@
 	import IconPhoto from '@iconify-svelte/tabler/photo';
 	import IconUser from '@iconify-svelte/tabler/user';
 	import UserProfileCard from '#lib/components/cards/UserProfileCard.svelte';
+	import UpdateAccountProfileModal from '#lib/components/modals/account-profile/UpdateAccountProfileModal.svelte';
 
 	let { data }: PageProps = $props();
 
@@ -72,10 +73,22 @@
 		}
 	]);
 
+	// for the fields
+	let fieldType: string = $state('');
+	let fieldLabel: string = $state('');
+	let fieldValue: string = $state('');
+	let fieldPlaceholder: string = $state('');
+	let FieldError: string | undefined = $state('');
+	let fieldName: string = $state('');
+
 	let openModal: boolean = $state(false);
 
-	const handleOpenModal = () => {
+	const handleOpenModal = (field: any) => {
 		openModal = true;
+
+		if (openModal) {
+			// we will fill the fields with the values here
+		}
 	};
 
 	const handleCloseModal = () => {
@@ -135,7 +148,7 @@
 						Icon={profile.Icon}
 						length={profileData.length}
 						{index}
-						openModal={handleOpenModal}
+						openModal={() => handleOpenModal(profile)}
 					/>
 				{/each}
 			</div>
@@ -144,3 +157,14 @@
 </div>
 
 <!-- for the update modal here -->
+{#if openModal}
+	<UpdateAccountProfileModal
+		closeModal={handleCloseModal}
+		type={fieldType}
+		value={fieldValue}
+		label={fieldLabel}
+		placeholder={fieldPlaceholder}
+		fieldError={FieldError}
+		name={fieldName}
+	/>
+{/if}

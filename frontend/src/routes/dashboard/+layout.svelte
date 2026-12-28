@@ -411,7 +411,7 @@
 		<div
 			in:fade={{ duration: 300 }}
 			out:fade={{ duration: 300 }}
-			class="fixed inset-0 z-50 bg-black/30 backdrop-blur-xs"
+			class="fixed inset-0 z-50 bg-black/30"
 		>
 			<div
 				in:fly={{ y: 50, duration: 300 }}

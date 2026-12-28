@@ -1,4 +1,4 @@
-import { redirect } from "@sveltejs/kit";
+import { redirect, type Actions } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -8,4 +8,8 @@ export const load: PageServerLoad = async ({ locals }) => {
     if (!application_user) { redirect(307, "/") }
 
     return { application_user }
+}
+
+export const actions: Actions = {
+    updateProfile: async ({ locals, fetch, request }) => { }
 }
