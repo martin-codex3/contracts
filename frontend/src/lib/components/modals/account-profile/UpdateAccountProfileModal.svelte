@@ -7,7 +7,7 @@
 		closeModal: () => void;
 		type: string;
 		label: string;
-		value: string;
+		value: string | undefined;
 		placeholder: string;
 		fieldError: string | undefined;
 		name: string;
@@ -51,7 +51,9 @@
 		</div>
 
 		<div>
-			<form action="?/updateProfile" method="POST"></form>
+			<form action="?/updateProfile" method="POST">
+				{@render formInput()}
+			</form>
 		</div>
 	</div>
 </div>

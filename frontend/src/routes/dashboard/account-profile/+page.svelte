@@ -76,18 +76,20 @@
 	// for the fields
 	let fieldType: string = $state('');
 	let fieldLabel: string = $state('');
-	let fieldValue: string = $state('');
+	let fieldValue: string | undefined = $state('');
 	let fieldPlaceholder: string = $state('');
 	let FieldError: string | undefined = $state('');
 	let fieldName: string = $state('');
 
 	let openModal: boolean = $state(false);
 
-	const handleOpenModal = (field: any) => {
+	const handleOpenModal = (field: Props) => {
 		openModal = true;
 
 		if (openModal) {
 			// we will fill the fields with the values here
+			fieldLabel = field.title;
+			fieldValue = field.value;
 		}
 	};
 
