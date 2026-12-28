@@ -10,6 +10,11 @@ export const handle: Handle = async ({ event, resolve }) => {
     event.locals.application_user = null;
 
     const access_token = event.locals.access_token;
+    const PUBLIC_PATH = "/dashboard"
+
+    if (!access_token) {
+        redirect(307, "/")
+    }
 
     if (access_token) {
 
@@ -24,14 +29,17 @@ export const handle: Handle = async ({ event, resolve }) => {
             error(response.status, "Failed to fetch the data")
         }
 
+        // we will check if the token is expired or revoked here 
+        if (response.status === 401 || response.status === 403) {
+            event.cookies.delete("access_token", { path: "/" });
+            event.locals.application_user = null;
+            event.locals.access_token = null;
+        }
+
         // we will return the response here 
         const data: ApplicationUserResponse = await response.json();
 
         event.locals.application_user = data;
-
-        console.log(event.locals.application_user);
-    } else {
-        redirect(307, "/")
     }
 
     const response = await resolve(event);

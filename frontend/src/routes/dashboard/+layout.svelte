@@ -26,6 +26,7 @@
 	import { page } from '$app/state';
 	import { toggleNavigation } from '../../shared.svelte';
 	import { fade, fly, slide } from 'svelte/transition';
+	import { goto } from '$app/navigation';
 
 	const { children, data }: LayoutProps = $props();
 
@@ -440,6 +441,8 @@
 						<div>
 							<button
 								aria-label="account button"
+								title="Manage account"
+								onclick={() => goto('account-profile', { refreshAll: true })}
 								class="flex w-full cursor-pointer items-center justify-center rounded-full bg-primary-main-blue py-2 text-white"
 							>
 								<span class="font-primary-main-medium">Manage your account</span>
@@ -449,8 +452,8 @@
 
 					<button
 						aria-label="manage organisation"
-						title="manage business"
-						class="flex w-full cursor-pointer items-center gap-2 rounded-xl bg-gray-200 px-3 py-5 font-primary-main-medium"
+						title="Maranage business"
+						class="flex w-full cursor-pointer items-center gap-2 rounded-xl bg-gray-200 px-3 py-5 font-primary-main-medium transition duration-150 hover:bg-gray-300"
 					>
 						<IconBuilding height="1.5em" class="shrink-0" />
 						<span>Manage your business</span>
@@ -458,8 +461,8 @@
 
 					<button
 						aria-label="manage organisation"
-						title="manage business"
-						class="flex w-full cursor-pointer items-center gap-2 rounded-xl rounded-b-4xl bg-gray-200 px-3 py-5 font-primary-main-medium"
+						title="Log out"
+						class="flex w-full cursor-pointer items-center gap-2 rounded-xl rounded-b-4xl bg-gray-200 px-3 py-5 font-primary-main-medium transition duration-150 hover:bg-gray-300"
 					>
 						<IconLogout height="1.5em" class="shrink-0" />
 						<span>Sign out from your account</span>
