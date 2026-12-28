@@ -9,6 +9,9 @@
     --color-primary-main-black: #121212;
     --color-primary-main-gray: #e6e6e6;
     --color-primary-light-gray: #F5F5F7;
+    --color-primary-light-green: #caffc4;
+    --color-primary-slight-green: #99ff90;
+    --color-primary-deep-green: #003403;
 }
 
 @font-face {
