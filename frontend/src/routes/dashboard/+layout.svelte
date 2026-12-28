@@ -177,6 +177,11 @@
 	const handleCloseOptionsModal = () => {
 		openOptionsModal = false;
 	};
+
+	const handleGoToProfile = async () => {
+		await goto('/dashboard/account-profile');
+		handleCloseOptionsModal();
+	};
 </script>
 
 <svelte:head>
@@ -409,8 +414,8 @@
 			class="fixed inset-0 z-50 bg-black/30 backdrop-blur-xs"
 		>
 			<div
-				in:fly={{ y: 20, duration: 300 }}
-				out:fly={{ y: 20, duration: 300 }}
+				in:fly={{ y: 50, duration: 300 }}
+				out:fly={{ y: 50, duration: 300 }}
 				class="absolute bottom-20 left-5 flex h-96 w-sm flex-col justify-between rounded-4xl bg-white px-5 py-3"
 			>
 				<!-- for the header -->
@@ -442,7 +447,7 @@
 							<button
 								aria-label="account button"
 								title="Manage account"
-								onclick={() => goto('account-profile', { refreshAll: true })}
+								onclick={handleGoToProfile}
 								class="flex w-full cursor-pointer items-center justify-center rounded-full bg-primary-main-blue py-2 text-white"
 							>
 								<span class="font-primary-main-medium">Manage your account</span>
