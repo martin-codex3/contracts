@@ -14,7 +14,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     const PUBLIC_PATH = "/dashboard"
 
     if (!access_token) {
-        if (page.url.pathname.startsWith("/dashboard")) {
+        if (event.url.pathname.startsWith("/dashboard")) {
             redirect(307, "/")
         }
     }

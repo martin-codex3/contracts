@@ -13,7 +13,9 @@
 
 <div>
 	{#if label}
-		<label for={label} class="first-letter:capitalize">{label}</label>
+		<label for={label} class="font-primary-main-medium first-letter:capitalize">
+			{label}
+		</label>
 	{/if}
 
 	<input

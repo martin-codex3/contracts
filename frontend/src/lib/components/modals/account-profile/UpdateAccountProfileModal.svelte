@@ -17,7 +17,11 @@
 </script>
 
 {#snippet formInput()}
-	<TextInputComponent {type} {label} {value} {placeholder} {name} {fieldError} />
+	{#if name === 'profile_description'}
+		<h1>hey text area</h1>
+	{:else}
+		<TextInputComponent {type} {label} {value} {placeholder} {name} {fieldError} />
+	{/if}
 {/snippet}
 
 <div
@@ -32,7 +36,7 @@
 	>
 		<!-- for the modal header -->
 		<div class="flex items-center justify-between">
-			<h1 class="font-primary-main-medium text-xl first-letter:capitalize">Update profile</h1>
+			<h1 class="font-primary-main-medium text-2xl first-letter:capitalize">Update profile</h1>
 			<button
 				aria-label="close modal button"
 				title="Close modal"
@@ -45,7 +49,7 @@
 
 		<div>
 			<p>
-				Make changes to your profile. All the changes made will be synced to your data
+				Update your profile details below. Any changes you make will sync to your account
 				automatically.
 			</p>
 		</div>

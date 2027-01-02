@@ -20,6 +20,7 @@
 		description: string;
 		value: string | undefined;
 		Icon: any;
+		name: string;
 	}
 
 	const profileData: Props[] = $derived([
@@ -27,49 +28,57 @@
 			title: 'First name',
 			description: 'The first name for the user',
 			value: data.application_user.firstName ?? '',
-			Icon: IconUser
+			Icon: IconUser,
+			name: 'first_name'
 		},
 		{
 			title: 'Last name',
 			description: 'The last name for the user',
 			value: data.application_user.lastName ?? '',
-			Icon: IconUser
+			Icon: IconUser,
+			name: 'last_name'
 		},
 		{
 			title: 'Email',
 			description: 'The email address for the user',
 			value: data.application_user.email ?? '',
-			Icon: IconMail
+			Icon: IconMail,
+			name: 'email'
 		},
 		{
 			title: 'Phone number',
 			description: 'The phone number for the user',
 			value: data.application_user.phoneNumber ?? '',
-			Icon: IconPhone
+			Icon: IconPhone,
+			name: 'phone_number'
 		},
 		{
 			title: 'Job title',
 			description: 'The role or job title for the user',
 			value: data.application_user.jobTitle ?? '',
-			Icon: IconBriefcase
+			Icon: IconBriefcase,
+			name: 'job_title'
 		},
 		{
 			title: 'Profile image name',
 			description: 'The stored file name of the profile image',
 			value: data.application_user.profileImageName ?? '',
-			Icon: IconPhoto
+			Icon: IconPhoto,
+			name: 'profile_image_name'
 		},
 		{
 			title: 'Profile image path',
 			description: 'The storage path for the profile image',
 			value: data.application_user.profileImagePath ?? '',
-			Icon: IconFolder
+			Icon: IconFolder,
+			name: 'profile_image_path'
 		},
 		{
 			title: 'Profile description',
 			description: 'A short bio or description for the user',
 			value: data.application_user.profileDescription ?? '',
-			Icon: IconFileDescription
+			Icon: IconFileDescription,
+			name: 'profile_description'
 		}
 	]);
 
@@ -90,6 +99,7 @@
 			// we will fill the fields with the values here
 			fieldLabel = field.title;
 			fieldValue = field.value;
+			fieldName = field.name;
 		}
 	};
 
@@ -105,7 +115,7 @@
 <div class="flex h-screen items-center justify-center overflow-hidden px-5 lg:px-0">
 	<div
 		in:fly={{ y: -50, duration: 200 }}
-		class="flex h-[calc(100vh-1rem)] w-full max-w-4xl flex-col rounded-2xl bg-primary-main-white px-5 py-3"
+		class="flex h-[calc(100vh-1rem)] w-full flex-col rounded-xl bg-primary-main-white px-5 py-3"
 	>
 		<div class="min-h-0 scrollbar-thin space-y-10 overflow-auto px-5">
 			<!-- for the header -->
