@@ -10,9 +10,9 @@ using backend.Validations.Accounts;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 
 namespace backend.EndPoints.ApplicationsUsers;
 
@@ -154,11 +154,21 @@ public static class ApplicationUserEndPoints
             "/update-profile/{Id}",
             async (
                 string Id,
-JsonPatch
                 ApplicationDbContext _dbContext,
                 CancellationToken cancellationToken
-            ) => {
-                // we will first update the
+            ) =>
+            {
+                // we will first fetch the user here
+                ApplicationUser? applicationUser =
+                    await _dbContext.ApplicationUsers.FirstOrDefaultAsync(
+                        (x) => x.Id == Id,
+                        cancellationToken
+                    );
+
+                if (applicationUser is null)
+                {
+                    return TypedResults.NotFound<ProblemDetails>(new());
+                }
             }
         );
 

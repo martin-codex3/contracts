@@ -5,6 +5,7 @@ using backend.Models;
 using backend.Models.ApplicationRoles;
 using backend.Services;
 using backend.Validations.Accounts;
+using backend.Validations.Profiles;
 using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -57,6 +58,7 @@ builder.Services.AddOptions<JwtSettings>().Bind(builder.Configuration.GetSection
 // we will register all the fluent validations here
 builder.Services.AddValidatorsFromAssemblyContaining<CreateAccountValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<SignInValidations>();
+builder.Services.AddValidatorsFromAssemblyContaining<UpdateprofileValidator>();
 
 // configuring jwt authentication
 builder
