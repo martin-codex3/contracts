@@ -11,5 +11,12 @@ export const load: PageServerLoad = async ({ locals }) => {
 }
 
 export const actions: Actions = {
-    updateProfile: async ({ locals, fetch, request }) => { }
+    updateProfile: async ({ locals, fetch, request }) => {
+        const user = locals.application_user;
+
+        if (!user) { redirect(307, "/") }
+        const access_token = locals.access_token;
+
+        console.log("We are hitting here");
+    }
 }

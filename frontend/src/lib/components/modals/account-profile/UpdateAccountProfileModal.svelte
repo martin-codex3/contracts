@@ -1,7 +1,11 @@
 <script lang="ts">
+	import TextAreaInputComponent from '#lib/components/inputs/TextAreaInputComponent.svelte';
 	import TextInputComponent from '#lib/components/inputs/TextInputComponent.svelte';
 	import IconCancel from '@iconify-svelte/tabler/x';
 	import { fade, fly } from 'svelte/transition';
+	import LoadingSVG from '@iconify-svelte/svg-spinners/180-ring';
+	import { enhance } from '$app/forms';
+	import { toast } from 'svelte-sonner';
 
 	interface Props {
 		closeModal: () => void;
@@ -14,11 +18,13 @@
 	}
 
 	const { closeModal, type, label, value, placeholder, name, fieldError }: Props = $props();
+
+	let isUpdatingDetail: boolean = $state(false);
 </script>
 
 {#snippet formInput()}
 	{#if name === 'profile_description'}
-		<h1>hey text area</h1>
+		<TextAreaInputComponent {label} {value} {placeholder} {name} {fieldError} />
 	{:else}
 		<TextInputComponent {type} {label} {value} {placeholder} {name} {fieldError} />
 	{/if}
@@ -55,8 +61,46 @@
 		</div>
 
 		<div>
-			<form action="?/updateProfile" method="POST">
-				{@render formInput()}
+			<form
+				action="?/updateProfile"
+				method="POST"
+				use:enhance={() => {
+					isUpdatingDetail = true;
+					return async ({ update, result }) => {
+						await update({ reset: false });
+						isUpdatingDetail = false;
+
+						if (result.type === 'error') {
+							toast.error('Some error mate');
+						}
+
+						if (result.type === 'failure') {
+							toast.error('Some error mate');
+						}
+
+						if (result.type === 'success') {
+							toast.success('All good mate');
+						}
+					};
+				}}
+			>
+				<div class="form__wrapper space-y-7">
+					{@render formInput()}
+					<div>
+						<button
+							aria-label="Update detail button"
+							title="Update Account"
+							class="flex w-54 cursor-pointer items-center justify-center gap-3 rounded-full bg-primary-main-blue p-3 text-primary-main-white"
+						>
+							{#if isUpdatingDetail}
+								<LoadingSVG height="1.3em" class="shrink-0" />
+								<span>Processing...</span>
+							{:else}
+								<span>Update detail</span>
+							{/if}
+						</button>
+					</div>
+				</div>
 			</form>
 		</div>
 	</div>
