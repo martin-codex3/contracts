@@ -149,6 +149,8 @@ public static class ApplicationUserEndPoints
             )
             .RequireAuthorization();
 
+        group.MapPatch("/", async () => { });
+
         return group;
     }
 }
