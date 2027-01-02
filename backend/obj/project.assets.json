@@ -79,6 +79,22 @@
           }
         }
       },
+      "Microsoft.AspNetCore.JsonPatch.SystemTextJson/10.0.16": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/Microsoft.AspNetCore.JsonPatch.SystemTextJson.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.AspNetCore.JsonPatch.SystemTextJson.dll": {
+            "related": ".xml"
+          }
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      },
       "Microsoft.AspNetCore.OpenApi/10.0.16": {
         "type": "package",
         "dependencies": {
@@ -970,6 +986,22 @@
         "lib/net10.0/Microsoft.AspNetCore.Identity.EntityFrameworkCore.xml",
         "microsoft.aspnetcore.identity.entityframeworkcore.10.0.16.nupkg.sha512",
         "microsoft.aspnetcore.identity.entityframeworkcore.nuspec"
+      ]
+    },
+    "Microsoft.AspNetCore.JsonPatch.SystemTextJson/10.0.16": {
+      "sha512": "ffqcV1zviA1+Gy/KLC2NQATHkSouWZjTTW/nrfIktgSDnCUbO+A1xhLiTMZc/wyEgnmyuGGwxKe5xuXy03TIrA==",
+      "type": "package",
+      "path": "microsoft.aspnetcore.jsonpatch.systemtextjson/10.0.16",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "lib/net10.0/Microsoft.AspNetCore.JsonPatch.SystemTextJson.dll",
+        "lib/net10.0/Microsoft.AspNetCore.JsonPatch.SystemTextJson.xml",
+        "microsoft.aspnetcore.jsonpatch.systemtextjson.10.0.16.nupkg.sha512",
+        "microsoft.aspnetcore.jsonpatch.systemtextjson.nuspec"
       ]
     },
     "Microsoft.AspNetCore.OpenApi/10.0.16": {
@@ -2743,6 +2775,7 @@
       "FluentValidation.DependencyInjectionExtensions >= 12.2.0",
       "Microsoft.AspNetCore.Authentication.JwtBearer >= 10.0.16",
       "Microsoft.AspNetCore.Identity.EntityFrameworkCore >= 10.0.16",
+      "Microsoft.AspNetCore.JsonPatch.SystemTextJson >= 10.0.16",
       "Microsoft.AspNetCore.OpenApi >= 10.0.16",
       "Microsoft.Bcl.Cryptography >= 11.0.0-rc.3.26522.148",
       "Microsoft.EntityFrameworkCore >= 10.0.16",
@@ -2810,6 +2843,10 @@
             "version": "[10.0.16, )"
           },
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+            "target": "Package",
+            "version": "[10.0.16, )"
+          },
+          "Microsoft.AspNetCore.JsonPatch.SystemTextJson": {
             "target": "Package",
             "version": "[10.0.16, )"
           },

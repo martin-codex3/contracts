@@ -12,6 +12,7 @@ using FluentValidation.Results;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 
 namespace backend.EndPoints.ApplicationsUsers;
 
@@ -149,7 +150,17 @@ public static class ApplicationUserEndPoints
             )
             .RequireAuthorization();
 
-        group.MapPatch("/", async () => { });
+        group.MapPatch(
+            "/update-profile/{Id}",
+            async (
+                string Id,
+JsonPatch
+                ApplicationDbContext _dbContext,
+                CancellationToken cancellationToken
+            ) => {
+                // we will first update the
+            }
+        );
 
         return group;
     }
