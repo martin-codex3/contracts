@@ -183,6 +183,13 @@ public static class ApplicationUserEndPoints
                 }
 
                 // we will update the details here
+                _dbContext
+                    .Entry(applicationUser)
+                    .CurrentValues.SetValues(updateProfile.ToUpdateApplicationUser(Id));
+
+                await _dbContext.SaveChangesAsync(cancellationToken);
+
+                return Results.Ok(applicationUser);
             }
         );
 
