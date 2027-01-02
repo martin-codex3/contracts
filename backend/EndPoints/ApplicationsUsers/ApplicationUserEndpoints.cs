@@ -1,16 +1,15 @@
 using System.Security.Claims;
 using backend.Dtos.Accounts;
+using backend.Dtos.ApplicationUsers;
 using backend.Dtos.Auth;
 using backend.Handlers.ApplicationUsers;
 using backend.Mappings.ApplicationUsers;
 using backend.Models;
 using backend.Models.ApplicationRoles;
 using backend.Services;
-using backend.Validations.Accounts;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -154,10 +153,23 @@ public static class ApplicationUserEndPoints
             "/update-profile/{Id}",
             async (
                 string Id,
+                IValidator<UpdateProfileDto> validator,
+                UpdateProfileDto updateProfile,
                 ApplicationDbContext _dbContext,
                 CancellationToken cancellationToken
             ) =>
             {
+                // for the validations here
+                ValidationResult validationResult = await validator.ValidateAsync(
+                    updateProfile,
+                    cancellationToken
+                );
+
+                if (!validationResult.IsValid)
+                {
+                    return TypedResults.ValidationProblem(validationResult.ToDictionary());
+                }
+
                 // we will first fetch the user here
                 ApplicationUser? applicationUser =
                     await _dbContext.ApplicationUsers.FirstOrDefaultAsync(
@@ -167,8 +179,10 @@ public static class ApplicationUserEndPoints
 
                 if (applicationUser is null)
                 {
-                    return TypedResults.NotFound<ProblemDetails>(new());
+                    return TypedResults.NotFound("Application user with that id not found");
                 }
+
+                // we will update the details here
             }
         );
 
